@@ -1,0 +1,11 @@
+{
+  "source": "synthetic",
+  "scenario_id": "persistent_activity",
+  "scenario_sha256": "ed0ea9432281120a4b27df5506f90e4b3eac8c2f825eaa587f78a501a16fa047",
+  "start_local": "2026-08-01",
+  "days": 42,
+  "seed": 42,
+  "utc_offset_hours": -3,
+  "sensor_count": 6,
+  "event_count": 3788
+}

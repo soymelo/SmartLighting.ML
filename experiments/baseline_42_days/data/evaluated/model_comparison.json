@@ -1,0 +1,111 @@
+{
+  "method": "21 dias de treino por cenário; mesmos 7 dias seguintes de validação cruzada",
+  "training_days": 21,
+  "validation_days": 7,
+  "history_minutes": 30,
+  "policy": {
+    "low_below": 0.05,
+    "high_at": 0.3,
+    "pwm": {
+      "low": 10,
+      "standard": 20,
+      "high": 40
+    }
+  },
+  "scenario_sha256": {
+    "development": "09dd680f022bec2e056a61efe8af6b75c09fee25b67aba05160d3d6ee5a10b5b",
+    "persistent_activity": "ed0ea9432281120a4b27df5506f90e4b3eac8c2f825eaa587f78a501a16fa047"
+  },
+  "final_test_used": false,
+  "holdout_used": false,
+  "results": {
+    "development": {
+      "validation_windows": 4032,
+      "active_windows": 497,
+      "models": {
+        "development": {
+          "brier": 0.10307721934145772,
+          "mae": 0.22457259977101457,
+          "levels": {
+            "low": {
+              "windows": 719,
+              "active_windows": 16
+            },
+            "standard": {
+              "windows": 3313,
+              "active_windows": 481
+            },
+            "high": {
+              "windows": 0,
+              "active_windows": 0
+            }
+          },
+          "mean_zone_pwm": 18.216765873015873
+        },
+        "persistent_activity": {
+          "brier": 0.10351769544089505,
+          "mae": 0.23940510250657285,
+          "levels": {
+            "low": {
+              "windows": 376,
+              "active_windows": 5
+            },
+            "standard": {
+              "windows": 3459,
+              "active_windows": 441
+            },
+            "high": {
+              "windows": 197,
+              "active_windows": 51
+            }
+          },
+          "mean_zone_pwm": 20.044642857142858
+        }
+      }
+    },
+    "persistent_activity": {
+      "validation_windows": 4032,
+      "active_windows": 561,
+      "models": {
+        "development": {
+          "brier": 0.11382420512561348,
+          "mae": 0.24032890490773134,
+          "levels": {
+            "low": {
+              "windows": 720,
+              "active_windows": 17
+            },
+            "standard": {
+              "windows": 3312,
+              "active_windows": 544
+            },
+            "high": {
+              "windows": 0,
+              "active_windows": 0
+            }
+          },
+          "mean_zone_pwm": 18.214285714285715
+        },
+        "persistent_activity": {
+          "brier": 0.11344734297105839,
+          "mae": 0.25500170355451973,
+          "levels": {
+            "low": {
+              "windows": 365,
+              "active_windows": 5
+            },
+            "standard": {
+              "windows": 3440,
+              "active_windows": 489
+            },
+            "high": {
+              "windows": 227,
+              "active_windows": 67
+            }
+          },
+          "mean_zone_pwm": 20.220734126984127
+        }
+      }
+    }
+  }
+}

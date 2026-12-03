@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "baseline_id": "baseline_42_days",
+  "captured_at_utc": "2026-12-03T18:08:09.107630+00:00",
+  "purpose": "Referencia anterior a ampliacao para 730 dias; arquivos existentes preservados sem novo treino ou avaliacao.",
+  "git_head": "b63707682588d56dfa96756cba7afde63391df05",
+  "source_worktree_patch_in_archive": "provenance/source_worktree.patch",
+  "source_worktree_has_changes": true,
+  "scenarios": {
+    "development": {
+      "days": 42,
+      "seed": 42,
+      "start_local": "2026-08-01",
+      "scenario_sha256": "09dd680f022bec2e056a61efe8af6b75c09fee25b67aba05160d3d6ee5a10b5b",
+      "event_count": 3230,
+      "window_count": 24192,
+      "zero_window_count": 21266,
+      "example_count": 24168,
+      "initial_training_days": 21,
+      "validation_days": 7,
+      "final_refit_days": 28,
+      "final_test_days_reserved_in_selection": 14,
+      "final_test_metrics_for_current_weights_preserved": false,
+      "validation_metrics": {
+        "mae": 0.22457259977101457,
+        "rmse": 0.3688775540996317,
+        "brier": 0.10307721934145772,
+        "recall": 0.24346076458752516,
+        "precision": 0.24493927125506074,
+        "alert_rate": 0.12251984126984126
+      },
+      "metrics_scope": "21_day_fit_evaluated_on_days_22_to_28_not_final_28_day_weights"
+    },
+    "persistent_activity": {
+      "days": 42,
+      "seed": 42,
+      "start_local": "2026-08-01",
+      "scenario_sha256": "ed0ea9432281120a4b27df5506f90e4b3eac8c2f825eaa587f78a501a16fa047",
+      "event_count": 3788,
+      "window_count": 24192,
+      "zero_window_count": 20842,
+      "example_count": 24168,
+      "initial_training_days": 21,
+      "validation_days": 7,
+      "final_refit_days": 28,
+      "final_test_days_reserved_in_selection": 14,
+      "final_test_metrics_for_current_weights_preserved": false,
+      "validation_metrics": {
+        "mae": 0.25500170355451973,
+        "rmse": 0.404693499212501,
+        "brier": 0.11344734297105839,
+        "recall": 0.37433155080213903,
+        "precision": 0.25735294117647056,
+        "alert_rate": 0.20238095238095238
+      },
+      "metrics_scope": "21_day_fit_evaluated_on_days_22_to_28_not_final_28_day_weights"
+    }
+  },
+  "selected_firmware_model": {
+    "scenario_id": "persistent_activity",
+    "training_days": 28,
+    "sha256": "d2530619ae5cc341e70ba0bb03e089c0b8dad5bff03040d9fa05f9a30e9a679d"
+  },
+  "evaluation_caveats": [
+    "Os relatorios foram copiados sem recalcular previsoes ou ajustar pesos.",
+    "Resumos historicos de dimerizacao e luminarias podem representar outra politica; conferir sua proveniencia antes de comparar.",
+    "O holdout anteriormente consultado nao integra o novo teste final.",
+    "Dados sinteticos nao comprovam precisao em circulacao real nem economia eletrica."
+  ],
+  "preserved_files": [
+    {
+      "source": "config/dimming_policy.json",
+      "snapshot": "experiments/baseline_42_days/config/dimming_policy.json",
+      "sha256": "90eb58a95b9adaf1745fb47ff3ed517b3f343406ab7dc1b648bcf7149bb7cffe"
+    },
+    {
+      "source": "config/firmware_model.json",
+      "snapshot": "experiments/baseline_42_days/config/firmware_model.json",
+      "sha256": "d2530619ae5cc341e70ba0bb03e089c0b8dad5bff03040d9fa05f9a30e9a679d"
+    },
+    {
+      "source": "config/firmware_reference.json",
+      "snapshot": "experiments/baseline_42_days/config/firmware_reference.json",
+      "sha256": "c332c889345a402e4dac4cee3d153009b9905c0faa777aa25089fc1216daf8e8"
+    },
+    {
+      "source": "config/maquette_topology.json",
+      "snapshot": "experiments/baseline_42_days/config/maquette_topology.json",
+      "sha256": "e626b6ef2ffee9d4f5d5b44b5d273ce323745aecd716fe9ac22dab09ff476ec7"
+    },
+    {
+      "source": "data/evaluated/development/luminaire_summary.json",
+      "snapshot": "experiments/baseline_42_days/data/evaluated/development/luminaire_summary.json",
+      "sha256": "1610db4e424bcb96c1cdbc631da6fe6cd3baaddbc6d8591f553080eeaa0de65f"
+    },
+    {
+      "source": "data/evaluated/development/summary.json",
+      "snapshot": "experiments/baseline_42_days/data/evaluated/development/summary.json",
+      "sha256": "5ab455bce50b07b21fa7e886fa4ae23159f1414ea909023d4d7311268d7434b4"
+    },
+    {
+      "source": "data/evaluated/model_comparison.json",
+      "snapshot": "experiments/baseline_42_days/data/evaluated/model_comparison.json",
+      "sha256": "268b0ee0252d7231770a4ca6aabcf4b239fdd9c7e5ff8b4350c080114fd9314f"
+    },
+    {
+      "source": "data/evaluated/persistent_activity/luminaire_summary.json",
+      "snapshot": "experiments/baseline_42_days/data/evaluated/persistent_activity/luminaire_summary.json",
+      "sha256": "22a01c2fe36374849b43e84a988da9a76982885f3b317e6bdea5307fd339d4c1"
+    },
+    {
+      "source": "data/evaluated/persistent_activity/summary.json",
+      "snapshot": "experiments/baseline_42_days/data/evaluated/persistent_activity/summary.json",
+      "sha256": "b977d9c2cecca568ad408f2ef8a2fa9f96da3bfbff371ccc6152c3fd7466c961"
+    },
+    {
+      "source": "data/generated/development/metadata.json",
+      "snapshot": "experiments/baseline_42_days/data/generated/development/metadata.json",
+      "sha256": "3f47bfcf898eb7f497b11a22aa0fe2d2e4f60c1437e5949d9ab542225c3e7808"
+    },
+    {
+      "source": "data/generated/persistent_activity/metadata.json",
+      "snapshot": "experiments/baseline_42_days/data/generated/persistent_activity/metadata.json",
+      "sha256": "44a2478c0ec9ebad10f6bf56a87cdf84c54f5a13257c493d201515422745e508"
+    },
+    {
+      "source": "data/processed/development/metadata.json",
+      "snapshot": "experiments/baseline_42_days/data/processed/development/metadata.json",
+      "sha256": "b3060c061ca656c864dae31df46321e33399c2170ffa7b8ea1ad4b2bc15744d6"
+    },
+    {
+      "source": "data/processed/persistent_activity/metadata.json",
+      "snapshot": "experiments/baseline_42_days/data/processed/persistent_activity/metadata.json",
+      "sha256": "e8665452a6c632df18cceab2bbdf8134a0b5f46ed2734f191c0b821cf9568947"
+    },
+    {
+      "source": "models/development/model.json",
+      "snapshot": "experiments/baseline_42_days/models/development/model.json",
+      "sha256": "e5dbf5fa3885fac7c2e75d503b8c81ac155e3b501caa97a4af9d02ed91501949"
+    },
+    {
+      "source": "models/development/report.json",
+      "snapshot": "experiments/baseline_42_days/models/development/report.json",
+      "sha256": "d2958128917dd445582e29a2148e594ab5f784bc006f33b14dbbc8affc883844"
+    },
+    {
+      "source": "models/persistent_activity/model.json",
+      "snapshot": "experiments/baseline_42_days/models/persistent_activity/model.json",
+      "sha256": "d2530619ae5cc341e70ba0bb03e089c0b8dad5bff03040d9fa05f9a30e9a679d"
+    },
+    {
+      "source": "models/persistent_activity/report.json",
+      "snapshot": "experiments/baseline_42_days/models/persistent_activity/report.json",
+      "sha256": "216e4a61e214d75717f34fc2cd316f8f0851163aaefb2312c7d486d512560227"
+    },
+    {
+      "source": "pyproject.toml",
+      "snapshot": "experiments/baseline_42_days/pyproject.toml",
+      "sha256": "a5ac8e1f9dfec1d6fde5a77d3504c3489b28564c4c1fb0fa2fc3feeaefbecd4d"
+    },
+    {
+      "source": "scenarios/development.json",
+      "snapshot": "experiments/baseline_42_days/scenarios/development.json",
+      "sha256": "892a49249e72af23ffef3e16a0e1e8ef46a9a75357ae285eb5fb2aaea00c4907"
+    },
+    {
+      "source": "scenarios/persistent_activity.json",
+      "snapshot": "experiments/baseline_42_days/scenarios/persistent_activity.json",
+      "sha256": "058478b52c5a4151c3ff12afad5e64a41198e43b6ca7bf1f0de1db192d1b7d40"
+    },
+    {
+      "source": "../SmartLighting.Firmware/src/Control/ActivityModelWeights.h",
+      "snapshot": "experiments/baseline_42_days/firmware/ActivityModelWeights.h",
+      "sha256": "8a0984d496a737a8c9b8ac008ba28e95e32145fa1d34e15be85569c4d8b283dc"
+    }
+  ],
+  "local_archive": {
+    "path": "data/baselines/baseline_42_days.zip",
+    "tracked_by_git": false,
+    "sha256": "c8f84bd64d502132951c71b33be8d3be938f3da0b22a018ec734990e3f225e67",
+    "bytes": 1028893,
+    "entries": [
+      {
+        "path": "config/dimming_policy.json",
+        "bytes": 179,
+        "sha256": "90eb58a95b9adaf1745fb47ff3ed517b3f343406ab7dc1b648bcf7149bb7cffe"
+      },
+      {
+        "path": "config/firmware_model.json",
+        "bytes": 1720,
+        "sha256": "d2530619ae5cc341e70ba0bb03e089c0b8dad5bff03040d9fa05f9a30e9a679d"
+      },
+      {
+        "path": "config/firmware_reference.json",
+        "bytes": 2117,
+        "sha256": "c332c889345a402e4dac4cee3d153009b9905c0faa777aa25089fc1216daf8e8"
+      },
+      {
+        "path": "config/maquette_topology.json",
+        "bytes": 899,
+        "sha256": "e626b6ef2ffee9d4f5d5b44b5d273ce323745aecd716fe9ac22dab09ff476ec7"
+      },
+      {
+        "path": "data/evaluated/development/luminaire_decisions.csv",
+        "bytes": 2257493,
+        "sha256": "e1e4bec26944b652d06c35deeda0500a1e195bbfaedca1766d264d889bcfaf1b"
+      },
+      {
+        "path": "data/evaluated/development/luminaire_summary.json",
+        "bytes": 11679,
+        "sha256": "1610db4e424bcb96c1cdbc631da6fe6cd3baaddbc6d8591f553080eeaa0de65f"
+      },
+      {
+        "path": "data/evaluated/development/summary.json",
+        "bytes": 3376,
+        "sha256": "5ab455bce50b07b21fa7e886fa4ae23159f1414ea909023d4d7311268d7434b4"
+      },
+      {
+        "path": "data/evaluated/development/window_decisions.csv",
+        "bytes": 1666115,
+        "sha256": "b832ffb56ba950351932dc5b49adb9b24b4d6cc52b872f2f8624cd51fe6219f0"
+      },
+      {
+        "path": "data/evaluated/model_comparison.json",
+        "bytes": 2966,
+        "sha256": "268b0ee0252d7231770a4ca6aabcf4b239fdd9c7e5ff8b4350c080114fd9314f"
+      },
+      {
+        "path": "data/evaluated/persistent_activity/luminaire_decisions.csv",
+        "bytes": 2418773,
+        "sha256": "75cd6037514527ef4aeee3f7e6a90268dae2c066919c0803ffdba050eb3331e4"
+      },
+      {
+        "path": "data/evaluated/persistent_activity/luminaire_summary.json",
+        "bytes": 11830,
+        "sha256": "22a01c2fe36374849b43e84a988da9a76982885f3b317e6bdea5307fd339d4c1"
+      },
+      {
+        "path": "data/evaluated/persistent_activity/summary.json",
+        "bytes": 3544,
+        "sha256": "b977d9c2cecca568ad408f2ef8a2fa9f96da3bfbff371ccc6152c3fd7466c961"
+      },
+      {
+        "path": "data/evaluated/persistent_activity/window_decisions.csv",
+        "bytes": 1763883,
+        "sha256": "40786730a84f48b710d21f7c1791a006d510fe15f72c7a9037166ae62746ae0e"
+      },
+      {
+        "path": "data/generated/development/metadata.json",
+        "bytes": 289,
+        "sha256": "3f47bfcf898eb7f497b11a22aa0fe2d2e4f60c1437e5949d9ab542225c3e7808"
+      },
+      {
+        "path": "data/generated/development/sensor_events.csv",
+        "bytes": 277844,
+        "sha256": "88642624c141b7e10440927f14e63675e238dda13e8c249b82869478293b9a55"
+      },
+      {
+        "path": "data/generated/persistent_activity/metadata.json",
+        "bytes": 297,
+        "sha256": "44a2478c0ec9ebad10f6bf56a87cdf84c54f5a13257c493d201515422745e508"
+      },
+      {
+        "path": "data/generated/persistent_activity/sensor_events.csv",
+        "bytes": 356136,
+        "sha256": "f77f5bcc1d01cd38d8bd7ea41761b3f58c9d3251f0b4d6b54ae2e8bd709e9c30"
+      },
+      {
+        "path": "data/processed/development/examples.csv",
+        "bytes": 1222648,
+        "sha256": "6ce529f68ce0d09ba81c557e87f029051d4153a4a28e39704a0619104655efb1"
+      },
+      {
+        "path": "data/processed/development/metadata.json",
+        "bytes": 361,
+        "sha256": "b3060c061ca656c864dae31df46321e33399c2170ffa7b8ea1ad4b2bc15744d6"
+      },
+      {
+        "path": "data/processed/development/windows.csv",
+        "bytes": 967735,
+        "sha256": "0dcdd0e2168214e62d96127d1c68e844f7be7e9e82cc668104aac42f340af8f9"
+      },
+      {
+        "path": "data/processed/persistent_activity/examples.csv",
+        "bytes": 1415994,
+        "sha256": "df83df68458d8656c2099622b077757b98f4aba24550576245912b9204756f2c"
+      },
+      {
+        "path": "data/processed/persistent_activity/metadata.json",
+        "bytes": 369,
+        "sha256": "e8665452a6c632df18cceab2bbdf8134a0b5f46ed2734f191c0b821cf9568947"
+      },
+      {
+        "path": "data/processed/persistent_activity/windows.csv",
+        "bytes": 1161271,
+        "sha256": "4db50723bc29c7a46dcb45f72a7a1c3b9eb74899fb3fd75719e9fcc1a31c40fd"
+      },
+      {
+        "path": "docs/baseline-evaluation.md",
+        "bytes": 5997,
+        "sha256": "918afa30163f59908cdf3f0ef799b2b789eb4c29fb2eb9d9c3033502a8731411"
+      },
+      {
+        "path": "docs/current-version.md",
+        "bytes": 3265,
+        "sha256": "30fd31c414c19a731aedd4034be2061b284f0ffdb77babae5d07638102990875"
+      },
+      {
+        "path": "docs/dimming-policy.md",
+        "bytes": 2587,
+        "sha256": "aa3705ab9edd48036398b5b22753fa4778a19760af27bac029fd65f3cb5f8b8c"
+      },
+      {
+        "path": "docs/dimming-validation.md",
+        "bytes": 6315,
+        "sha256": "d58b00dbb422da9b9b41e91c0de9054cb379618874200367dd2a7ac11a90f74f"
+      },
+      {
+        "path": "docs/firmware-demo-plan.md",
+        "bytes": 2461,
+        "sha256": "12fcc92f7d25298f7690149ccfb91d767e0614fe9234771ec1270c7921f3c53f"
+      },
+      {
+        "path": "docs/holdout-evaluation.md",
+        "bytes": 4305,
+        "sha256": "c65a07b7fdfef83f324dfe6da2a90a57b7d2932462438c62de875a620b588700"
+      },
+      {
+        "path": "docs/luminaire-validation.md",
+        "bytes": 6215,
+        "sha256": "cd8fbe5ec0e5d1b9bc9e7953de6404a156fd9e789628c468642f557d44f6c853"
+      },
+      {
+        "path": "docs/maquette-topology.md",
+        "bytes": 2539,
+        "sha256": "b892a7c384a8bd2195dd4a198c41d18adb46d95be06b5e4e034e24859044eaba"
+      },
+      {
+        "path": "docs/model-selection.md",
+        "bytes": 5938,
+        "sha256": "90de3f506daf00ab56373cfef51973eae96a7b9d89348d41ed1002ba0b761a9b"
+      },
+      {
+        "path": "docs/scenario-assumptions.md",
+        "bytes": 9493,
+        "sha256": "f24643eabc35a97acf1c34b524daf7118c1ac3531441ccb908bf7cb21e754d85"
+      },
+      {
+        "path": "models/development/model.json",
+        "bytes": 1710,
+        "sha256": "e5dbf5fa3885fac7c2e75d503b8c81ac155e3b501caa97a4af9d02ed91501949"
+      },
+      {
+        "path": "models/development/report.json",
+        "bytes": 802,
+        "sha256": "d2958128917dd445582e29a2148e594ab5f784bc006f33b14dbbc8affc883844"
+      },
+      {
+        "path": "models/persistent_activity/model.json",
+        "bytes": 1720,
+        "sha256": "d2530619ae5cc341e70ba0bb03e089c0b8dad5bff03040d9fa05f9a30e9a679d"
+      },
+      {
+        "path": "models/persistent_activity/report.json",
+        "bytes": 809,
+        "sha256": "216e4a61e214d75717f34fc2cd316f8f0851163aaefb2312c7d486d512560227"
+      },
+      {
+        "path": "pyproject.toml",
+        "bytes": 1422,
+        "sha256": "a5ac8e1f9dfec1d6fde5a77d3504c3489b28564c4c1fb0fa2fc3feeaefbecd4d"
+      },
+      {
+        "path": "README.md",
+        "bytes": 19809,
+        "sha256": "e1969ad354e1e7d0e45a9dbba89865fbbc92353fb46f512622086b1a57e22c7d"
+      },
+      {
+        "path": "scenarios/development.json",
+        "bytes": 866,
+        "sha256": "892a49249e72af23ffef3e16a0e1e8ef46a9a75357ae285eb5fb2aaea00c4907"
+      },
+      {
+        "path": "scenarios/holdout.json",
+        "bytes": 881,
+        "sha256": "6b8d4ef01ba5550b640cfbad47399b674765be3f88d9a11961a58e83cd9ce97c"
+      },
+      {
+        "path": "scenarios/persistent_activity.json",
+        "bytes": 1091,
+        "sha256": "058478b52c5a4151c3ff12afad5e64a41198e43b6ca7bf1f0de1db192d1b7d40"
+      },
+      {
+        "path": "src/smartlighting_ml/__init__.py",
+        "bytes": 70,
+        "sha256": "22b92750ec63df7598d1964e6496cbce0b6bb7347a12c615c4325d6a3955fd88"
+      },
+      {
+        "path": "src/smartlighting_ml/compare_models.py",
+        "bytes": 5221,
+        "sha256": "eaf199bedcfe2c16be855ad8fe0171f01740286488606d0e5297d9aa658edb03"
+      },
+      {
+        "path": "src/smartlighting_ml/dimming_policy.py",
+        "bytes": 3429,
+        "sha256": "292a197e7c1aa2b18d1056b89d095753a2692ff1ca754c76495a2e1a51605f69"
+      },
+      {
+        "path": "src/smartlighting_ml/evaluate.py",
+        "bytes": 8250,
+        "sha256": "917580cc7875adf60e91dbb94a52819776016e22f02bc64afee0a183c70fa6f3"
+      },
+      {
+        "path": "src/smartlighting_ml/evaluate_dimming.py",
+        "bytes": 9001,
+        "sha256": "a3680340f517f803448a6fefdd79f2248b926f29851426556cf0b4cdedbd8423"
+      },
+      {
+        "path": "src/smartlighting_ml/evaluate_holdout.py",
+        "bytes": 8125,
+        "sha256": "73e6c2e90eb56eff12eb6f8b252861d8e8e21eba2e7aefb67365628130141469"
+      },
+      {
+        "path": "src/smartlighting_ml/evaluate_luminaires.py",
+        "bytes": 9733,
+        "sha256": "6e4fac7201404b47139af70b50fc8290deaaa0b6653beffc5dcb514f6f06a390"
+      },
+      {
+        "path": "src/smartlighting_ml/export_cpp_weights.py",
+        "bytes": 3133,
+        "sha256": "4dd62ec56a7788fcaeaedf97b9c795896f4de85990521b9b8a4d47666ecf0f17"
+      },
+      {
+        "path": "src/smartlighting_ml/export_firmware.py",
+        "bytes": 3622,
+        "sha256": "596af5cf9861e996e276e25c89e867f1103c6e9f60686987f6356052a20eca76"
+      },
+      {
+        "path": "src/smartlighting_ml/generate.py",
+        "bytes": 12785,
+        "sha256": "039f8c18f49159ebe0b5d4b31ddb0a731693a5de6283f00144b6a681cddf87cb"
+      },
+      {
+        "path": "src/smartlighting_ml/model.py",
+        "bytes": 4394,
+        "sha256": "1d8a97f37e982745490dea1975decbfb19580079631bf937f6dfdca81ab930d5"
+      },
+      {
+        "path": "src/smartlighting_ml/prepare.py",
+        "bytes": 7675,
+        "sha256": "93af6e180985182df31c96dcd6b15696cc727b4396a72e80922e7ee81499f9f9"
+      },
+      {
+        "path": "src/smartlighting_ml/topology.py",
+        "bytes": 3922,
+        "sha256": "70b1ac2bb13ee784cc78a2315b8c0c1707ee32a20e9217ba75afc1ed0078ba74"
+      },
+      {
+        "path": "src/smartlighting_ml/train.py",
+        "bytes": 2975,
+        "sha256": "7f9ad3817fadb47a814f59bdb073238d2478c134b632ccfedf9d9925711104eb"
+      },
+      {
+        "path": "src/smartlighting_ml/verify_cpp_predictor.py",
+        "bytes": 1713,
+        "sha256": "b14128511086d5a90839011ee72796d3af309fd1b14677dd2ad418725fb6acd5"
+      },
+      {
+        "path": "src/smartlighting_ml/zone_rest.py",
+        "bytes": 2982,
+        "sha256": "24e08388dda7b8e6d2d825a957aecbc59fbb8e1d2ce9aabf20a1d793f84a4ce3"
+      },
+      {
+        "path": "src/smartlighting_ml/zone_windows.py",
+        "bytes": 6535,
+        "sha256": "afabc1f5814d75b7033191af1f12c17d719fe96e457d999a4eb0603b07b43882"
+      },
+      {
+        "path": "tests/test_dimming_policy.py",
+        "bytes": 3570,
+        "sha256": "a61ef63b8f3f7f42df32ab21e9b20b898ba99080587a948eef5f1a110329994a"
+      },
+      {
+        "path": "tests/test_evaluate.py",
+        "bytes": 1708,
+        "sha256": "2dc5aa3b4553935c1ad07ca6e1427f4128d737967a6e2234748ff1f0d6e1aee1"
+      },
+      {
+        "path": "tests/test_evaluate_dimming.py",
+        "bytes": 2831,
+        "sha256": "b7d11a254cab33332876bd0cc55fc7605653158ac7622f49e13eac61490ff2b3"
+      },
+      {
+        "path": "tests/test_evaluate_holdout.py",
+        "bytes": 2794,
+        "sha256": "643a516468e0d0f5113171638ae827aeecf5618943ec76596995eb40e08aeb9a"
+      },
+      {
+        "path": "tests/test_evaluate_luminaires.py",
+        "bytes": 3761,
+        "sha256": "f4f0c027e8759b983b264a05a75f604f8b58679d91d7716087bac56c25f98ff6"
+      },
+      {
+        "path": "tests/test_firmware_export.py",
+        "bytes": 2637,
+        "sha256": "355563f5c13b6b3c5afc85ed993288532a72f1a8999f4ff937a9f502a8c8d7d2"
+      },
+      {
+        "path": "tests/test_generate.py",
+        "bytes": 5540,
+        "sha256": "07bda90f0fe882093022bfe344cbca6d17ccd952076e3e8f0277efdf39b7e621"
+      },
+      {
+        "path": "tests/test_model.py",
+        "bytes": 3007,
+        "sha256": "4be65436873d66146769f919f88a19f4b63b07efbd676c542bb2264af70fe28a"
+      },
+      {
+        "path": "tests/test_prepare.py",
+        "bytes": 5556,
+        "sha256": "57c3322709a72b620622cd17270f34f43eb3161109afa2b3a3af6e88d5547d9e"
+      },
+      {
+        "path": "tests/test_topology.py",
+        "bytes": 3835,
+        "sha256": "a6c375da22a10152855cc29f3cbbc1c72a1b3304f39b53c1a1f98df334331412"
+      },
+      {
+        "path": "tests/test_zone_rest.py",
+        "bytes": 1824,
+        "sha256": "2ef50a83514a2c38adee46667b67544fef9a94d15cb31efd8137ea928382b0d3"
+      },
+      {
+        "path": "tests/test_zone_windows.py",
+        "bytes": 4078,
+        "sha256": "2864b3888eac46ac4abdddb234cac1929b2be278cba8d0b314f174a071b405a5"
+      },
+      {
+        "path": "firmware/ActivityModelWeights.h",
+        "bytes": 1770,
+        "sha256": "8a0984d496a737a8c9b8ac008ba28e95e32145fa1d34e15be85569c4d8b283dc"
+      },
+      {
+        "path": "provenance/source_worktree.patch",
+        "bytes": 354,
+        "sha256": "97f08665d6fc0775d59bc09e53313ceec7d768fa08bc2b71df4cf5df39c65055"
+      }
+    ]
+  }
+}

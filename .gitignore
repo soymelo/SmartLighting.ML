@@ -10,4 +10,9 @@ data/generated/
 data/processed/
 data/evaluated/
 models/
+data/baselines/
 .env
+
+# Permite versionar os modelos preservados da referencia historica.
+!experiments/baseline_42_days/models/
+!experiments/baseline_42_days/models/**

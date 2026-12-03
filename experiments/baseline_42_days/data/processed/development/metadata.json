@@ -1,0 +1,13 @@
+{
+  "source": "synthetic",
+  "scenario_id": "development",
+  "scenario_sha256": "09dd680f022bec2e056a61efe8af6b75c09fee25b67aba05160d3d6ee5a10b5b",
+  "start_local": "2026-08-01",
+  "days": 42,
+  "utc_offset_hours": -3,
+  "window_minutes": 15,
+  "event_count": 3230,
+  "window_count": 24192,
+  "zero_window_count": 21266,
+  "example_count": 24168
+}

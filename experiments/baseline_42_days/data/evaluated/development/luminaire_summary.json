@@ -1,0 +1,408 @@
+{
+  "scenario_id": "development",
+  "source": "synthetic",
+  "scenario_sha256": "09dd680f022bec2e056a61efe8af6b75c09fee25b67aba05160d3d6ee5a10b5b",
+  "model_scope": "general_without_zone_identity",
+  "validation_start_local": "2026-08-22",
+  "validation_end_local_exclusive": "2026-08-29",
+  "final_test_used": false,
+  "holdout_used": false,
+  "zone_count": 6,
+  "luminaire_count": 10,
+  "candidate_count": 3,
+  "luminaire_decision_count": 20160,
+  "pwm_levels": {
+    "low": 10,
+    "standard": 20,
+    "high": 40
+  },
+  "candidates": [
+    {
+      "low_below_probability": 0.05,
+      "high_at_probability": 0.3,
+      "fixed_standard_pwm": 20,
+      "overall": {
+        "window_count": 6720,
+        "windows_by_pwm": {
+          "10": 1196,
+          "20": 5524,
+          "40": 0
+        },
+        "associated_active_windows": 1701,
+        "associated_active_windows_at_low_pwm": 60,
+        "mean_rest_pwm": 18.220238095238095,
+        "mean_pwm_difference_from_fixed_standard": -1.779761904761905
+      },
+      "by_luminaire": {
+        "L01": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 120,
+            "20": 552,
+            "40": 0
+          },
+          "associated_active_windows": 164,
+          "associated_active_windows_at_low_pwm": 7,
+          "mean_rest_pwm": 18.214285714285715
+        },
+        "L02": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 120,
+            "20": 552,
+            "40": 0
+          },
+          "associated_active_windows": 156,
+          "associated_active_windows_at_low_pwm": 6,
+          "mean_rest_pwm": 18.214285714285715
+        },
+        "L03": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 120,
+            "20": 552,
+            "40": 0
+          },
+          "associated_active_windows": 149,
+          "associated_active_windows_at_low_pwm": 7,
+          "mean_rest_pwm": 18.214285714285715
+        },
+        "L04": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 120,
+            "20": 552,
+            "40": 0
+          },
+          "associated_active_windows": 211,
+          "associated_active_windows_at_low_pwm": 7,
+          "mean_rest_pwm": 18.214285714285715
+        },
+        "L05": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 120,
+            "20": 552,
+            "40": 0
+          },
+          "associated_active_windows": 161,
+          "associated_active_windows_at_low_pwm": 3,
+          "mean_rest_pwm": 18.214285714285715
+        },
+        "L06": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 119,
+            "20": 553,
+            "40": 0
+          },
+          "associated_active_windows": 211,
+          "associated_active_windows_at_low_pwm": 5,
+          "mean_rest_pwm": 18.229166666666668
+        },
+        "L07": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 119,
+            "20": 553,
+            "40": 0
+          },
+          "associated_active_windows": 146,
+          "associated_active_windows_at_low_pwm": 2,
+          "mean_rest_pwm": 18.229166666666668
+        },
+        "L08": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 119,
+            "20": 553,
+            "40": 0
+          },
+          "associated_active_windows": 136,
+          "associated_active_windows_at_low_pwm": 7,
+          "mean_rest_pwm": 18.229166666666668
+        },
+        "L09": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 119,
+            "20": 553,
+            "40": 0
+          },
+          "associated_active_windows": 203,
+          "associated_active_windows_at_low_pwm": 9,
+          "mean_rest_pwm": 18.229166666666668
+        },
+        "L10": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 120,
+            "20": 552,
+            "40": 0
+          },
+          "associated_active_windows": 164,
+          "associated_active_windows_at_low_pwm": 7,
+          "mean_rest_pwm": 18.214285714285715
+        }
+      }
+    },
+    {
+      "low_below_probability": 0.1,
+      "high_at_probability": 0.3,
+      "fixed_standard_pwm": 20,
+      "overall": {
+        "window_count": 6720,
+        "windows_by_pwm": {
+          "10": 2477,
+          "20": 4243,
+          "40": 0
+        },
+        "associated_active_windows": 1701,
+        "associated_active_windows_at_low_pwm": 256,
+        "mean_rest_pwm": 16.313988095238095,
+        "mean_pwm_difference_from_fixed_standard": -3.686011904761905
+      },
+      "by_luminaire": {
+        "L01": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 248,
+            "20": 424,
+            "40": 0
+          },
+          "associated_active_windows": 164,
+          "associated_active_windows_at_low_pwm": 29,
+          "mean_rest_pwm": 16.30952380952381
+        },
+        "L02": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 247,
+            "20": 425,
+            "40": 0
+          },
+          "associated_active_windows": 156,
+          "associated_active_windows_at_low_pwm": 25,
+          "mean_rest_pwm": 16.324404761904763
+        },
+        "L03": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 247,
+            "20": 425,
+            "40": 0
+          },
+          "associated_active_windows": 149,
+          "associated_active_windows_at_low_pwm": 19,
+          "mean_rest_pwm": 16.324404761904763
+        },
+        "L04": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 247,
+            "20": 425,
+            "40": 0
+          },
+          "associated_active_windows": 211,
+          "associated_active_windows_at_low_pwm": 26,
+          "mean_rest_pwm": 16.324404761904763
+        },
+        "L05": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 248,
+            "20": 424,
+            "40": 0
+          },
+          "associated_active_windows": 161,
+          "associated_active_windows_at_low_pwm": 20,
+          "mean_rest_pwm": 16.30952380952381
+        },
+        "L06": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 248,
+            "20": 424,
+            "40": 0
+          },
+          "associated_active_windows": 211,
+          "associated_active_windows_at_low_pwm": 29,
+          "mean_rest_pwm": 16.30952380952381
+        },
+        "L07": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 248,
+            "20": 424,
+            "40": 0
+          },
+          "associated_active_windows": 146,
+          "associated_active_windows_at_low_pwm": 19,
+          "mean_rest_pwm": 16.30952380952381
+        },
+        "L08": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 248,
+            "20": 424,
+            "40": 0
+          },
+          "associated_active_windows": 136,
+          "associated_active_windows_at_low_pwm": 24,
+          "mean_rest_pwm": 16.30952380952381
+        },
+        "L09": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 248,
+            "20": 424,
+            "40": 0
+          },
+          "associated_active_windows": 203,
+          "associated_active_windows_at_low_pwm": 36,
+          "mean_rest_pwm": 16.30952380952381
+        },
+        "L10": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 248,
+            "20": 424,
+            "40": 0
+          },
+          "associated_active_windows": 164,
+          "associated_active_windows_at_low_pwm": 29,
+          "mean_rest_pwm": 16.30952380952381
+        }
+      }
+    },
+    {
+      "low_below_probability": 0.15,
+      "high_at_probability": 0.3,
+      "fixed_standard_pwm": 20,
+      "overall": {
+        "window_count": 6720,
+        "windows_by_pwm": {
+          "10": 5040,
+          "20": 1680,
+          "40": 0
+        },
+        "associated_active_windows": 1701,
+        "associated_active_windows_at_low_pwm": 980,
+        "mean_rest_pwm": 12.5,
+        "mean_pwm_difference_from_fixed_standard": -7.5
+      },
+      "by_luminaire": {
+        "L01": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 504,
+            "20": 168,
+            "40": 0
+          },
+          "associated_active_windows": 164,
+          "associated_active_windows_at_low_pwm": 97,
+          "mean_rest_pwm": 12.5
+        },
+        "L02": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 504,
+            "20": 168,
+            "40": 0
+          },
+          "associated_active_windows": 156,
+          "associated_active_windows_at_low_pwm": 91,
+          "mean_rest_pwm": 12.5
+        },
+        "L03": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 504,
+            "20": 168,
+            "40": 0
+          },
+          "associated_active_windows": 149,
+          "associated_active_windows_at_low_pwm": 84,
+          "mean_rest_pwm": 12.5
+        },
+        "L04": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 504,
+            "20": 168,
+            "40": 0
+          },
+          "associated_active_windows": 211,
+          "associated_active_windows_at_low_pwm": 122,
+          "mean_rest_pwm": 12.5
+        },
+        "L05": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 504,
+            "20": 168,
+            "40": 0
+          },
+          "associated_active_windows": 161,
+          "associated_active_windows_at_low_pwm": 90,
+          "mean_rest_pwm": 12.5
+        },
+        "L06": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 504,
+            "20": 168,
+            "40": 0
+          },
+          "associated_active_windows": 211,
+          "associated_active_windows_at_low_pwm": 119,
+          "mean_rest_pwm": 12.5
+        },
+        "L07": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 504,
+            "20": 168,
+            "40": 0
+          },
+          "associated_active_windows": 146,
+          "associated_active_windows_at_low_pwm": 80,
+          "mean_rest_pwm": 12.5
+        },
+        "L08": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 504,
+            "20": 168,
+            "40": 0
+          },
+          "associated_active_windows": 136,
+          "associated_active_windows_at_low_pwm": 78,
+          "mean_rest_pwm": 12.5
+        },
+        "L09": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 504,
+            "20": 168,
+            "40": 0
+          },
+          "associated_active_windows": 203,
+          "associated_active_windows_at_low_pwm": 122,
+          "mean_rest_pwm": 12.5
+        },
+        "L10": {
+          "window_count": 672,
+          "windows_by_pwm": {
+            "10": 504,
+            "20": 168,
+            "40": 0
+          },
+          "associated_active_windows": 164,
+          "associated_active_windows_at_low_pwm": 97,
+          "mean_rest_pwm": 12.5
+        }
+      }
+    }
+  ]
+}

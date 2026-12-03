@@ -1,0 +1,32 @@
+{
+  "scenario_id": "development",
+  "source": "synthetic",
+  "scenario_sha256": "09dd680f022bec2e056a61efe8af6b75c09fee25b67aba05160d3d6ee5a10b5b",
+  "model_scope": "general_without_zone_identity",
+  "history_minutes": [
+    30
+  ],
+  "training_days": 28,
+  "validation_days": 7,
+  "validation_training_days": 21,
+  "training_examples": 16104,
+  "validation_examples": 4032,
+  "trained_zone_ids_for_provenance": [
+    "Z01",
+    "Z02",
+    "Z03",
+    "Z04",
+    "Z05",
+    "Z06"
+  ],
+  "validation": {
+    "mae": 0.22457259977101457,
+    "rmse": 0.3688775540996317,
+    "brier": 0.10307721934145772,
+    "recall": 0.24346076458752516,
+    "precision": 0.24493927125506074,
+    "alert_rate": 0.12251984126984126
+  },
+  "final_test_used": false,
+  "holdout_used": false
+}

@@ -1,0 +1,112 @@
+{
+  "scenario_id": "development",
+  "source": "synthetic",
+  "scenario_sha256": "09dd680f022bec2e056a61efe8af6b75c09fee25b67aba05160d3d6ee5a10b5b",
+  "model_scope": "general_without_zone_identity",
+  "training_days": 21,
+  "validation_days": 7,
+  "validation_start_local": "2026-08-22",
+  "validation_end_local_exclusive": "2026-08-29",
+  "final_test_used": false,
+  "holdout_used": false,
+  "history_minutes": [
+    30
+  ],
+  "pwm_levels": {
+    "low": 10,
+    "standard": 20,
+    "high": 40
+  },
+  "candidates": [
+    {
+      "low_below_probability": 0.05,
+      "high_at_probability": 0.3,
+      "window_count": 4032,
+      "active_window_count": 497,
+      "levels": {
+        "low": {
+          "windows": 719,
+          "active": 16,
+          "window_share": 0.1783234126984127,
+          "activity_rate_within_level": 0.022253129346314324
+        },
+        "standard": {
+          "windows": 3313,
+          "active": 481,
+          "window_share": 0.8216765873015873,
+          "activity_rate_within_level": 0.14518563235738002
+        },
+        "high": {
+          "windows": 0,
+          "active": 0,
+          "window_share": 0.0,
+          "activity_rate_within_level": null
+        }
+      },
+      "active_windows_in_low_share": 0.03219315895372234,
+      "mean_rest_pwm_per_zone_window": 18.216765873015873,
+      "fixed_standard_pwm_per_zone_window": 20,
+      "mean_pwm_difference_from_fixed_standard": -1.7832341269841265
+    },
+    {
+      "low_below_probability": 0.1,
+      "high_at_probability": 0.3,
+      "window_count": 4032,
+      "active_window_count": 497,
+      "levels": {
+        "low": {
+          "windows": 1487,
+          "active": 70,
+          "window_share": 0.3687996031746032,
+          "activity_rate_within_level": 0.04707464694014795
+        },
+        "standard": {
+          "windows": 2545,
+          "active": 427,
+          "window_share": 0.6312003968253969,
+          "activity_rate_within_level": 0.16777996070726917
+        },
+        "high": {
+          "windows": 0,
+          "active": 0,
+          "window_share": 0.0,
+          "activity_rate_within_level": null
+        }
+      },
+      "active_windows_in_low_share": 0.14084507042253522,
+      "mean_rest_pwm_per_zone_window": 16.31200396825397,
+      "fixed_standard_pwm_per_zone_window": 20,
+      "mean_pwm_difference_from_fixed_standard": -3.6879960317460316
+    },
+    {
+      "low_below_probability": 0.15,
+      "high_at_probability": 0.3,
+      "window_count": 4032,
+      "active_window_count": 497,
+      "levels": {
+        "low": {
+          "windows": 3024,
+          "active": 278,
+          "window_share": 0.75,
+          "activity_rate_within_level": 0.09193121693121693
+        },
+        "standard": {
+          "windows": 1008,
+          "active": 219,
+          "window_share": 0.25,
+          "activity_rate_within_level": 0.21726190476190477
+        },
+        "high": {
+          "windows": 0,
+          "active": 0,
+          "window_share": 0.0,
+          "activity_rate_within_level": null
+        }
+      },
+      "active_windows_in_low_share": 0.5593561368209256,
+      "mean_rest_pwm_per_zone_window": 12.5,
+      "fixed_standard_pwm_per_zone_window": 20,
+      "mean_pwm_difference_from_fixed_standard": -7.5
+    }
+  ]
+}

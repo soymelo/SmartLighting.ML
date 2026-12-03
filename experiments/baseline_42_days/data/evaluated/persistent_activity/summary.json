@@ -1,0 +1,112 @@
+{
+  "scenario_id": "persistent_activity",
+  "source": "synthetic",
+  "scenario_sha256": "ed0ea9432281120a4b27df5506f90e4b3eac8c2f825eaa587f78a501a16fa047",
+  "model_scope": "general_without_zone_identity",
+  "training_days": 21,
+  "validation_days": 7,
+  "validation_start_local": "2026-08-22",
+  "validation_end_local_exclusive": "2026-08-29",
+  "final_test_used": false,
+  "holdout_used": false,
+  "history_minutes": [
+    30
+  ],
+  "pwm_levels": {
+    "low": 10,
+    "standard": 20,
+    "high": 40
+  },
+  "candidates": [
+    {
+      "low_below_probability": 0.05,
+      "high_at_probability": 0.3,
+      "window_count": 4032,
+      "active_window_count": 561,
+      "levels": {
+        "low": {
+          "windows": 365,
+          "active": 5,
+          "window_share": 0.09052579365079365,
+          "activity_rate_within_level": 0.0136986301369863
+        },
+        "standard": {
+          "windows": 3440,
+          "active": 489,
+          "window_share": 0.8531746031746031,
+          "activity_rate_within_level": 0.14215116279069767
+        },
+        "high": {
+          "windows": 227,
+          "active": 67,
+          "window_share": 0.056299603174603176,
+          "activity_rate_within_level": 0.29515418502202645
+        }
+      },
+      "active_windows_in_low_share": 0.008912655971479501,
+      "mean_rest_pwm_per_zone_window": 20.220734126984127,
+      "fixed_standard_pwm_per_zone_window": 20,
+      "mean_pwm_difference_from_fixed_standard": 0.22073412698412653
+    },
+    {
+      "low_below_probability": 0.1,
+      "high_at_probability": 0.3,
+      "window_count": 4032,
+      "active_window_count": 561,
+      "levels": {
+        "low": {
+          "windows": 1341,
+          "active": 64,
+          "window_share": 0.3325892857142857,
+          "activity_rate_within_level": 0.047725577926920205
+        },
+        "standard": {
+          "windows": 2464,
+          "active": 430,
+          "window_share": 0.6111111111111112,
+          "activity_rate_within_level": 0.174512987012987
+        },
+        "high": {
+          "windows": 227,
+          "active": 67,
+          "window_share": 0.056299603174603176,
+          "activity_rate_within_level": 0.29515418502202645
+        }
+      },
+      "active_windows_in_low_share": 0.1140819964349376,
+      "mean_rest_pwm_per_zone_window": 17.800099206349206,
+      "fixed_standard_pwm_per_zone_window": 20,
+      "mean_pwm_difference_from_fixed_standard": -2.1999007936507944
+    },
+    {
+      "low_below_probability": 0.15,
+      "high_at_probability": 0.3,
+      "window_count": 4032,
+      "active_window_count": 561,
+      "levels": {
+        "low": {
+          "windows": 2469,
+          "active": 212,
+          "window_share": 0.6123511904761905,
+          "activity_rate_within_level": 0.08586472255974079
+        },
+        "standard": {
+          "windows": 1336,
+          "active": 282,
+          "window_share": 0.33134920634920634,
+          "activity_rate_within_level": 0.21107784431137724
+        },
+        "high": {
+          "windows": 227,
+          "active": 67,
+          "window_share": 0.056299603174603176,
+          "activity_rate_within_level": 0.29515418502202645
+        }
+      },
+      "active_windows_in_low_share": 0.3778966131907308,
+      "mean_rest_pwm_per_zone_window": 15.002480158730158,
+      "fixed_standard_pwm_per_zone_window": 20,
+      "mean_pwm_difference_from_fixed_standard": -4.997519841269842
+    }
+  ]
+}
