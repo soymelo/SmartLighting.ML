@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "stage": "5.1",
+  "status": "passed",
+  "checked_at_utc": "2026-12-03T22:46:50.044428+00:00",
+  "evidence_git_commit": "4cd52c29018f4bea02f3203117e99c2adc419940",
+  "experiment_id": "synthetic_730_days_v1",
+  "sources_sha256": {
+    "experiment_config": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+    "comparison": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+    "execution": "4fcf3536b03d91b12dabe5e75da96f85d1ea45cc52790c79364bb11129132760",
+    "generation": "2640ca89050b68c3a23aefd760c3ad3a77b9b668efad629a8c3e388cc4fff6d0",
+    "cohort_plan": "b96ca9b1f73103480a1b8d0fddc3afee70f8ccc464ac36be422952355bc0e314",
+    "summary": "b704fb7730b5057b52ac894732ea3db61dbbf613b6541dc0b0c69756e99d320b"
+  },
+  "validated_scenarios": [
+    "development",
+    "persistent_activity"
+  ],
+  "validated_seeds": [
+    42,
+    43,
+    44
+  ],
+  "datasets_checked": 6,
+  "generated_and_processed_files_checked": 30,
+  "cohorts_checked": 24,
+  "learning_curve_model_evaluations": 48,
+  "baseline_evaluations": 72,
+  "selection_model_evaluations": 12,
+  "training_days": 550,
+  "validation_days": 90,
+  "validation_examples_per_evaluation": 51840,
+  "indicated_candidate": "persistent_activity",
+  "deployment_seed": 42,
+  "seed_selected_by_score": false,
+  "candidate_metrics": {
+    "development": {
+      "cells": 6,
+      "by_seed": [
+        {
+          "seed": 42,
+          "metrics": {
+            "brier": 0.10581209806593442,
+            "mae": 0.23010697786544088,
+            "rmse": 0.3850878220982089
+          }
+        },
+        {
+          "seed": 43,
+          "metrics": {
+            "brier": 0.10715198410859728,
+            "mae": 0.23089894192760763,
+            "rmse": 0.38489645599728306
+          }
+        },
+        {
+          "seed": 44,
+          "metrics": {
+            "brier": 0.10548483871360585,
+            "mae": 0.23141171068987007,
+            "rmse": 0.3818017257866649
+          }
+        }
+      ],
+      "metrics": {
+        "brier": {
+          "mean": 0.10614964029604584,
+          "sample_std_across_seed_means": 0.0008833428042621538
+        },
+        "mae": {
+          "mean": 0.23080587682763953,
+          "sample_std_across_seed_means": 0.0006573262282990087
+        },
+        "rmse": {
+          "mean": 0.38392866796071895,
+          "sample_std_across_seed_means": 0.0018444694372564917
+        }
+      }
+    },
+    "persistent_activity": {
+      "cells": 6,
+      "by_seed": [
+        {
+          "seed": 42,
+          "metrics": {
+            "brier": 0.10579251320582478,
+            "mae": 0.24250896129136545,
+            "rmse": 0.38480902878596385
+          }
+        },
+        {
+          "seed": 43,
+          "metrics": {
+            "brier": 0.10703485013912856,
+            "mae": 0.24368193143481165,
+            "rmse": 0.3844756361112269
+          }
+        },
+        {
+          "seed": 44,
+          "metrics": {
+            "brier": 0.10556430121784259,
+            "mae": 0.24353790895843042,
+            "rmse": 0.3817333964773368
+          }
+        }
+      ],
+      "metrics": {
+        "brier": {
+          "mean": 0.10613055485426531,
+          "sample_std_across_seed_means": 0.0007914118078055968
+        },
+        "mae": {
+          "mean": 0.24324293389486917,
+          "sample_std_across_seed_means": 0.0006397049753177366
+        },
+        "rmse": {
+          "mean": 0.38367268712484254,
+          "sample_std_across_seed_means": 0.0016877274159411732
+        }
+      }
+    }
+  },
+  "checks": {
+    "selection_recalculated_matches_report": true,
+    "complete_model_and_baseline_coverage": true,
+    "actual_dataset_files_match_generation_and_selection": true,
+    "temporal_cohorts_match_plan": true,
+    "frozen_config_scenarios_and_policy_valid": true,
+    "execution_report_and_source_code_intact": true,
+    "summary_table_and_figures_intact": true,
+    "aggregated_table_matches_results": true,
+    "selection_uses_only_550_day_candidates": true,
+    "final_test_excluded_from_selection": true
+  },
+  "model_training_performed": false,
+  "model_or_policy_changed": false,
+  "final_test_evaluated_by_this_step": false,
+  "choice_formally_frozen_by_this_step": false,
+  "scope": "Conferência por funções existentes, recálculo das agregações e hashes dos arquivos; sem reajuste de modelos ou cálculo de métricas no teste final.",
+  "notes": [
+    "As bases foram comparadas por cenário e semente, independentemente da ordem nos relatórios.",
+    "A indicação é entre os dois candidatos Poisson; não afirma superioridade sobre todas as referências.",
+    "O congelamento formal será registrado somente após a confirmação do protocolo nos próximos itens."
+  ],
+  "protocol_confirmation": {
+    "stage": "5.2",
+    "status": "confirmed",
+    "confirmed_at_utc": "2026-12-03T22:50:32.654667+00:00",
+    "training_scenario": "persistent_activity",
+    "model_type": "poisson_regression_general_v1",
+    "include_zone_identity": false,
+    "history_minutes": [
+      30
+    ],
+    "feature_order": [
+      "intercept",
+      "hour_0",
+      "hour_1",
+      "hour_2",
+      "hour_3",
+      "hour_4",
+      "hour_5",
+      "hour_6",
+      "hour_7",
+      "hour_8",
+      "hour_9",
+      "hour_10",
+      "hour_11",
+      "hour_12",
+      "hour_13",
+      "hour_14",
+      "hour_15",
+      "hour_16",
+      "hour_17",
+      "hour_18",
+      "hour_19",
+      "hour_20",
+      "hour_21",
+      "hour_22",
+      "hour_23",
+      "weekend",
+      "log1p_previous_30m_count"
+    ],
+    "stored_weights": 27,
+    "regressor": {
+      "alpha": 0.001,
+      "max_iter": 1000,
+      "tol": 1e-08
+    },
+    "score_clip": {
+      "min": -10.0,
+      "max": 5.0
+    },
+    "temporal_protocol": {
+      "method": "chronological_by_local_day",
+      "initial_training_days": 550,
+      "validation_days": 90,
+      "final_refit_days": 640,
+      "final_test_days": 90,
+      "past_history_across_boundaries": "allowed_without_future_targets"
+    },
+    "evaluation_scenarios": [
+      "development",
+      "persistent_activity"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "deployment_seed": 42,
+    "seed_selected_by_score": false,
+    "metrics": [
+      "brier",
+      "mae",
+      "rmse"
+    ],
+    "primary_selection_metric": "brier",
+    "selection_aggregation": "equal_weight_mean_across_evaluation_scenarios_and_seeds",
+    "baselines": [
+      "zero",
+      "ultima_janela",
+      "zona_hora"
+    ],
+    "rest_policy": {
+      "schema_version": 1,
+      "pwm_levels": {
+        "low": 10,
+        "standard": 20,
+        "high": 40
+      },
+      "probability_thresholds": {
+        "standard_at": 0.05,
+        "high_at": 0.3
+      }
+    },
+    "policy_sha256": "90eb58a95b9adaf1745fb47ff3ed517b3f343406ab7dc1b648bcf7149bb7cffe",
+    "confirmed_experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+    "decision_scope": "Mantém o modelo geral original e o formato atual de exportação. A indicação é entre os candidatos Poisson e não afirma superioridade sobre todas as referências.",
+    "formal_freeze_completed": false,
+    "model_training_performed": false,
+    "final_test_used": false,
+    "configuration_or_firmware_changed": false
+  }
+}

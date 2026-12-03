@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "stage": "5.3",
+  "status": "frozen",
+  "frozen_at_utc": "2026-12-03T22:55:14.209310+00:00",
+  "experiment_id": "synthetic_730_days_v1",
+  "decision": {
+    "training_scenario": "persistent_activity",
+    "model_type": "poisson_regression_general_v1",
+    "include_zone_identity": false,
+    "history_minutes": [
+      30
+    ],
+    "feature_order": [
+      "intercept",
+      "hour_0",
+      "hour_1",
+      "hour_2",
+      "hour_3",
+      "hour_4",
+      "hour_5",
+      "hour_6",
+      "hour_7",
+      "hour_8",
+      "hour_9",
+      "hour_10",
+      "hour_11",
+      "hour_12",
+      "hour_13",
+      "hour_14",
+      "hour_15",
+      "hour_16",
+      "hour_17",
+      "hour_18",
+      "hour_19",
+      "hour_20",
+      "hour_21",
+      "hour_22",
+      "hour_23",
+      "weekend",
+      "log1p_previous_30m_count"
+    ],
+    "stored_weights": 27,
+    "regressor": {
+      "alpha": 0.001,
+      "max_iter": 1000,
+      "tol": 1e-08
+    },
+    "score_clip": {
+      "min": -10.0,
+      "max": 5.0
+    },
+    "primary_selection_metric": "brier",
+    "selection_aggregation": "equal_weight_mean_across_evaluation_scenarios_and_seeds",
+    "temporal_protocol": {
+      "method": "chronological_by_local_day",
+      "initial_training_days": 550,
+      "validation_days": 90,
+      "final_refit_days": 640,
+      "final_test_days": 90,
+      "past_history_across_boundaries": "allowed_without_future_targets"
+    },
+    "evaluation_scenarios": [
+      "development",
+      "persistent_activity"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "deployment_seed": 42,
+    "seed_selected_by_score": false,
+    "metrics": [
+      "brier",
+      "mae",
+      "rmse"
+    ],
+    "baselines": [
+      "zero",
+      "ultima_janela",
+      "zona_hora"
+    ],
+    "rest_policy": {
+      "schema_version": 1,
+      "pwm_levels": {
+        "low": 10,
+        "standard": 20,
+        "high": 40
+      },
+      "probability_thresholds": {
+        "standard_at": 0.05,
+        "high_at": 0.3
+      }
+    }
+  },
+  "frozen_files_sha256": {
+    "config/experiment_730_days.json": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+    "experiments/synthetic_730_days_v1/learning_curve/model_comparison.json": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+    "experiments/synthetic_730_days_v1/learning_curve/selection_check.json": "c304b08cd998fc51fc08507a992abe299d5ce0ba6efe831249f8bccdcc61ad25",
+    "scenarios/development.json": "892a49249e72af23ffef3e16a0e1e8ef46a9a75357ae285eb5fb2aaea00c4907",
+    "scenarios/persistent_activity.json": "058478b52c5a4151c3ff12afad5e64a41198e43b6ca7bf1f0de1db192d1b7d40",
+    "config/dimming_policy.json": "90eb58a95b9adaf1745fb47ff3ed517b3f343406ab7dc1b648bcf7149bb7cffe",
+    "config/maquette_topology.json": "e626b6ef2ffee9d4f5d5b44b5d273ce323745aecd716fe9ac22dab09ff476ec7"
+  },
+  "datasets": [
+    {
+      "scenario_id": "development",
+      "seed": 42,
+      "files_sha256": {
+        "data/processed/synthetic_730_days_v1/development/seed_42/metadata.json": "86116dc55a17f7d927c2eec7d24e2a61536d5232f6debdee405522539d26469a",
+        "data/processed/synthetic_730_days_v1/development/seed_42/examples.csv": "c9fb69e6bf75e013ff275a10bddd2f6e145bfbbcd3a169e86246b9fb7837b449"
+      }
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 42,
+      "files_sha256": {
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_42/metadata.json": "fce7ce202b2264a116b68ed25806b88ef389690a951b08d3334b85cd7b298c05",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_42/examples.csv": "8e8ac846bcd73cff1b3fafe5ed20ec8338f90ceb7b21062c4e56ab970dbe57b5"
+      }
+    },
+    {
+      "scenario_id": "development",
+      "seed": 43,
+      "files_sha256": {
+        "data/processed/synthetic_730_days_v1/development/seed_43/metadata.json": "c5bd192ec37e6265326c8c3d624ab9692d295156048876f63e2d18a5f39205db",
+        "data/processed/synthetic_730_days_v1/development/seed_43/examples.csv": "4a6033618a7827b60f7f3652988163e477a022a9ea739dc3f2a1d43156246b6a"
+      }
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 43,
+      "files_sha256": {
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_43/metadata.json": "7895ab4b6f9c8f7a6eba5d59b17ad96704211edc28b05ecd4dc17d8c6ae6af9c",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_43/examples.csv": "bcf6bc3343cb1aa37f45e7dac20a8656c7efa099371a145b70813a0f910999f8"
+      }
+    },
+    {
+      "scenario_id": "development",
+      "seed": 44,
+      "files_sha256": {
+        "data/processed/synthetic_730_days_v1/development/seed_44/metadata.json": "88cca140230cc964c88cdf66d4b8e5644248fc91e966045123bc2ae98e4eaaf7",
+        "data/processed/synthetic_730_days_v1/development/seed_44/examples.csv": "58916d53e516ca9b34638671e6268875115de3478cf2cf040a7efc7b4f5546c7"
+      }
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 44,
+      "files_sha256": {
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_44/metadata.json": "21fb5fee179f5892f3c5af72696259d91ba94a65f2e4baac94f10fe887165aa4",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_44/examples.csv": "c9ea4b67fe13ce0a09540263f28fd59aec209716ad9491d176c9cf4f9a69c388"
+      }
+    }
+  ],
+  "implementation": {
+    "hash_normalization": "UTF-8 text with universal newlines normalized to LF; hashes cover code content without platform-specific CRLF differences.",
+    "files_sha256": {
+      "src/smartlighting_ml/model.py": "f216916ccf124f61775b9b8a5a398810586c8d3d20b4f75621205744f10bd96e",
+      "src/smartlighting_ml/train.py": "0388fa3b2dfb04d1e2aea81eaf232e839b6689344567d0c879d10c45db36d09c",
+      "src/smartlighting_ml/evaluate.py": "181126d8cbabb2b995e4a1c45029b51f288770d09cddf667ef7496525312328d",
+      "src/smartlighting_ml/compare_models.py": "e5cc53ca6349c9f13218d59afcef219ad25d290a4173650b6a07d57dfe4fb496",
+      "src/smartlighting_ml/experiment.py": "7bbb45e2d69846e68e40963ad5ca847caa03bc2408c7ea115c4eaa967293adfb",
+      "src/smartlighting_ml/dimming_policy.py": "292a197e7c1aa2b18d1056b89d095753a2692ff1ca754c76495a2e1a51605f69",
+      "src/smartlighting_ml/selection.py": "8b2fe55c0d2d0f04dc6801a4317fbb20c6c40528e25dd35a14a96e51d6c6df24"
+    }
+  },
+  "provenance": {
+    "git_head": "4cd52c29018f4bea02f3203117e99c2adc419940",
+    "supporting_records_committed_at_freeze": false,
+    "python_version": "3.13.14",
+    "library_versions": {
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4"
+    }
+  },
+  "decision_basis": [
+    "A seleção entre os candidatos Poisson usou apenas a validação com 550 dias de treino e três sementes.",
+    "Mantém-se o modelo compartilhado entre zonas e o formato original compatível com a integração existente.",
+    "A escolha não afirma superioridade geral: a referência por zona e hora apresentou Brier ligeiramente melhor."
+  ],
+  "limits": [
+    "Resultados de dados sintéticos; não demonstram generalização real, significância estatística ou economia elétrica.",
+    "Após o teste final, alterações motivadas por seus resultados exigem nova avaliação independente.",
+    "Mudar o histórico para 60 minutos ou outra decisão congelada exige revisar a seleção e registrar novo congelamento antes do teste final."
+  ],
+  "model_training_performed": false,
+  "final_weights_created": false,
+  "final_test_used_for_selection": false,
+  "final_test_evaluated_by_this_step": false,
+  "firmware_changed": false,
+  "enforcement_status": "Manifesto obrigatório no reajuste final; train.py verifica decisão, fontes, bases e implementação antes de ajustar os pesos.",
+  "guard_update": {
+    "stage": "5.4",
+    "updated_at_utc": "2026-12-03T23:02:30.245732+00:00",
+    "reason": "Exige manifesto congelado antes do reajuste final e registra seu hash nos artefatos. Modelo, parâmetros e política mantidos.",
+    "changed_implementation_files": {
+      "src/smartlighting_ml/train.py": {
+        "before": "972ff242a5c7b05065ef7cf39c3bca0bf595bc1008778921d923d77ef7931b35",
+        "after": "0388fa3b2dfb04d1e2aea81eaf232e839b6689344567d0c879d10c45db36d09c"
+      },
+      "src/smartlighting_ml/selection.py": {
+        "before": null,
+        "after": "8b2fe55c0d2d0f04dc6801a4317fbb20c6c40528e25dd35a14a96e51d6c6df24"
+      }
+    },
+    "decision_changed": false,
+    "verification": {
+      "unit_tests_passed": 125,
+      "real_dataset_preflight_seeds": [
+        42,
+        43,
+        44
+      ],
+      "full_experiment_training_performed": false,
+      "final_test_evaluated": false,
+      "checks": [
+        "Manifesto obrigatório antes de chamar o otimizador.",
+        "Decisão, código, política, seleção e seis bases identificadas por hashes.",
+        "Reajuste usa treino e validação; teste final excluído.",
+        "Diretório de saída não pode conter artefatos anteriores.",
+        "Hash do manifesto registrado em model.json e report.json."
+      ]
+    }
+  }
+}

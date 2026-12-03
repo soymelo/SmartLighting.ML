@@ -6,7 +6,7 @@ import unittest
 from datetime import UTC, datetime, timedelta
 from unittest.mock import patch
 
-from experiment_fixtures import small_experiment
+from experiment_fixtures import small_experiment, write_selection_manifest
 from smartlighting_ml.compare_models import compare_experiment
 from smartlighting_ml.model import fit_poisson, load_model
 from smartlighting_ml.train import train_model
@@ -25,6 +25,7 @@ class ExperimentTrainingTests(unittest.TestCase):
         report = compare_experiment(self.processed, self.experiment)
         path = self.root / "selection.json"
         path.write_text(json.dumps(report), encoding="utf-8")
+        write_selection_manifest(self.root, self.experiment, self.processed, path)
         return report, path
 
     def test_selection_fits_only_initial_training_with_configured_parameters(self) -> None:
@@ -59,6 +60,47 @@ class ExperimentTrainingTests(unittest.TestCase):
         self.assertIsNone(report["validation"])
         self.assertFalse(report["final_test_used"])
         self.assertEqual(report["selection_report_sha256"], hashlib.sha256(selection_path.read_bytes()).hexdigest())
+        manifest = self.root / f"experiments/{self.experiment.config['output_namespace']}/selection_manifest.json"
+        self.assertEqual(report["selection_manifest_sha256"], hashlib.sha256(manifest.read_bytes()).hexdigest())
+
+    def test_final_refit_requires_unchanged_manifest_before_fitting(self) -> None:
+        from copy import deepcopy
+        selected, selection_path = self.selection_file()
+        input_dir = self.processed / selected["selected_scenario"] / "seed_42"
+        manifest = self.root / f"experiments/{self.experiment.config['output_namespace']}/selection_manifest.json"
+        original = json.loads(manifest.read_text(encoding="utf-8"))
+        changes = []
+        for field, value in (("history_minutes", [60]), ("deployment_seed", 44),
+                             ("training_scenario", "unknown")):
+            altered = deepcopy(original)
+            altered["decision"][field] = value
+            changes.append(altered)
+        altered = deepcopy(original)
+        altered["implementation"]["files_sha256"]["src/smartlighting_ml/model.py"] = "0" * 64
+        changes.append(altered)
+        altered = deepcopy(original)
+        altered["frozen_files_sha256"][selection_path.relative_to(self.root).as_posix()] = "0" * 64
+        changes.append(altered)
+        altered = deepcopy(original)
+        altered["datasets"].pop()
+        changes.append(altered)
+        altered = deepcopy(original)
+        altered["datasets"][0]["files_sha256"] = {}
+        changes.append(altered)
+        for altered in changes:
+            manifest.write_text(json.dumps(altered), encoding="utf-8")
+            with patch("smartlighting_ml.train.fit_poisson") as fitting:
+                with self.assertRaises(ValueError):
+                    train_model(input_dir, self.output, experiment=self.experiment,
+                                stage="final-refit", selection_report_path=selection_path)
+                fitting.assert_not_called()
+            self.assertFalse(self.output.exists())
+        manifest.unlink()
+        with patch("smartlighting_ml.train.fit_poisson") as fitting:
+            with self.assertRaisesRegex(ValueError, "exige o manifesto"):
+                train_model(input_dir, self.output, experiment=self.experiment,
+                            stage="final-refit", selection_report_path=selection_path)
+            fitting.assert_not_called()
 
     def test_rejects_final_refit_without_selection_or_from_other_scenario(self) -> None:
         with patch("smartlighting_ml.train.fit_poisson") as fitting:

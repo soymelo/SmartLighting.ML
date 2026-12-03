@@ -83,6 +83,7 @@ def train_model(
     if metadata["scenario_id"] not in candidates:
         raise ValueError("O cenário não é candidato de treinamento neste protocolo.")
     selection_hash = None
+    manifest_hash = None
     if stage == "final-refit":
         if selection_report_path is None:
             raise ValueError("O reajuste final exige o relatório da comparação de seleção.")
@@ -98,6 +99,8 @@ def train_model(
                                    for key in ("input_metadata_sha256", "input_examples_sha256")):
             raise ValueError("A base do reajuste não corresponde aos arquivos usados na seleção.")
         selection_hash = hashlib.sha256(selection_source).hexdigest()
+        from smartlighting_ml.selection import validate_frozen_selection
+        manifest_hash = validate_frozen_selection(experiment, selection_report_path, selected, input_dir, context)
         fitting_rows = training + validation
         training_days = experiment.final_refit_days
         phase = "final_refit"
@@ -124,6 +127,7 @@ def train_model(
         "training_start_local": start.isoformat(),
         "training_end_local_exclusive": (start + timedelta(days=training_days)).isoformat(),
         "selection_report_sha256": selection_hash,
+        "selection_manifest_sha256": manifest_hash,
         "final_test_used": False,
         "holdout_used": False,
         "trained_zone_ids_for_provenance": sorted({row["zone_id"] for row in fitting_rows}),

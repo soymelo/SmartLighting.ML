@@ -9,3 +9,4 @@
 /src/smartlighting_ml/characterize.py -text
 /src/smartlighting_ml/compare_models.py -text
 /src/smartlighting_ml/summarize_learning_curve.py -text
+/src/smartlighting_ml/selection.py -text
