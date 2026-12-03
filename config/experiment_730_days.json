@@ -95,7 +95,7 @@
     "energy_measured": false
   },
   "output_namespace": "synthetic_730_days_v1",
-  "implementation_stage": "block_2_2_training_and_selection_ready_final_evaluation_and_export_pending",
+  "implementation_stage": "block_2_3_validation_and_final_evaluation_ready_export_pending",
   "frozen_inputs_sha256": {
     "scenarios/development.json": "892a49249e72af23ffef3e16a0e1e8ef46a9a75357ae285eb5fb2aaea00c4907",
     "scenarios/persistent_activity.json": "058478b52c5a4151c3ff12afad5e64a41198e43b6ca7bf1f0de1db192d1b7d40",

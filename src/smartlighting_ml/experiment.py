@@ -6,7 +6,7 @@ import hashlib
 import json
 import math
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from smartlighting_ml.generate import WINDOW_MINUTES, load_scenario, scenario_fingerprint
@@ -212,3 +212,56 @@ def dataset_context(input_dir: Path, metadata: dict, experiment: Experiment) -> 
         "input_metadata_sha256": hashlib.sha256((input_dir / "metadata.json").read_bytes()).hexdigest(),
         "input_examples_sha256": hashlib.sha256((input_dir / "examples.csv").read_bytes()).hexdigest(),
     }
+
+
+def validate_training_artifact(
+    artifact: dict, report: dict, model_sha256: str, experiment: Experiment, *, phase: str,
+) -> None:
+    """Confere a fase e a correspondência entre pesos, relatório e protocolo."""
+    if phase not in ("selection", "final_refit"):
+        raise ValueError("Fase de treinamento não suportada.")
+    config = experiment.config
+    scenario = experiment.scenarios.get(artifact.get("scenario_id"))
+    training_days = experiment.training_days if phase == "selection" else experiment.final_refit_days
+    start = date.fromisoformat(config["generation"]["start_local"])
+    if (scenario is None or artifact.get("scenario_id") not in config["selection"]["candidate_training_scenarios"]
+            or artifact.get("phase") != phase or report.get("phase") != phase):
+        raise ValueError("Modelo de fase ou cenário incompatível com esta avaliação.")
+    expected = {
+        "experiment_id": config["experiment_id"], "experiment_config_sha256": experiment.config_sha256,
+        "scenario_sha256": scenario_fingerprint(scenario),
+        "start_local": start.isoformat(), "days": config["generation"]["days"],
+        "initial_training_days": experiment.training_days, "validation_days": experiment.validation_days,
+        "final_refit_days": experiment.final_refit_days,
+        "final_test_days": config["temporal_split"]["final_test_days"],
+        "training_days": training_days, "training_start_local": start.isoformat(),
+        "training_end_local_exclusive": (start + timedelta(days=training_days)).isoformat(),
+        "model_scope": "general_without_zone_identity", "history_minutes": config["model"]["history_minutes"],
+        "regressor": config["model"]["regressor"], "final_test_used": False, "holdout_used": False,
+    }
+    if (any(artifact.get(key) != value or report.get(key) != value for key, value in expected.items())
+            or artifact.get("final_test_used") is not False or report.get("final_test_used") is not False
+            or artifact.get("holdout_used") is not False or report.get("holdout_used") is not False
+            or report.get("model_file_sha256") != model_sha256
+            or artifact.get("data_source") != "synthetic" or report.get("source") != "synthetic"
+            or artifact.get("model_type") != config["model"]["model_type"]
+            or type(artifact.get("seed")) is not int or artifact["seed"] not in config["generation"]["seeds"]):
+        raise ValueError("Pesos, relatório de treinamento e configuração não correspondem.")
+    for field in ("scenario_id", "seed", "input_metadata_sha256", "input_examples_sha256", "selection_report_sha256"):
+        if artifact.get(field) != report.get(field):
+            raise ValueError("A identificação do modelo diverge do relatório de treinamento.")
+    if phase == "selection" and artifact.get("selection_report_sha256") is not None:
+        raise ValueError("O candidato de seleção não deve declarar reajuste final.")
+    if phase == "final_refit" and (report.get("validation") is not None
+                                  or not isinstance(artifact.get("selection_report_sha256"), str)):
+        raise ValueError("Reajuste final sem identificação da seleção ou com reavaliação da validação.")
+
+
+def frozen_input_path(experiment: Experiment, field: str) -> Path:
+    """Reconfere uma entrada congelada no momento em que será utilizada."""
+    relative_path = experiment.config[field]
+    path = experiment.resolve_path(relative_path)
+    expected = experiment.config["frozen_inputs_sha256"][relative_path]
+    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError(f"Entrada congelada alterada: {relative_path}.")
+    return path

@@ -39,3 +39,19 @@ def small_experiment():
                 generate_dataset(scenario, date(2025, 1, 1), 4, seed, generated)
                 prepare_dataset(scenario, generated, output)
         yield root, experiment, processed
+
+
+def evaluation_models(root, experiment, processed):
+    """Produz candidatos e pesos finais de teste com a seleção correspondente."""
+    from smartlighting_ml.compare_models import compare_experiment
+    from smartlighting_ml.train import train_model
+    selection = compare_experiment(processed, experiment)
+    selection_path = root / "selection.json"
+    selection_path.write_text(json.dumps(selection), encoding="utf-8")
+    scenario = selection["selected_scenario"]
+    input_dir = processed / scenario / "seed_42"
+    candidate_dir, final_dir = root / "candidate", root / "final"
+    train_model(input_dir, candidate_dir, experiment=experiment)
+    train_model(input_dir, final_dir, experiment=experiment, stage="final-refit",
+                selection_report_path=selection_path)
+    return selection_path, candidate_dir, final_dir, scenario
