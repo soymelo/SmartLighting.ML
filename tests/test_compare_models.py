@@ -7,8 +7,67 @@ from datetime import UTC, datetime, timedelta
 from unittest.mock import patch
 
 from experiment_fixtures import small_experiment
-from smartlighting_ml.compare_models import compare_experiment, rank_candidates, validate_selection_report
+from smartlighting_ml.compare_models import (
+    _cohort_identity, compare_experiment, plan_learning_curve, rank_candidates,
+    validate_selection_report,
+)
 from smartlighting_ml.evaluate import calculate_metrics
+from smartlighting_ml.generate_experiment import generate_experiment, plan_generation
+
+
+class LearningCurvePlanTests(unittest.TestCase):
+    def setUp(self) -> None:
+        fixture = small_experiment(generate_data=False)
+        self.root, self.experiment, _ = fixture.__enter__()
+        self.addCleanup(fixture.__exit__, None, None, None)
+        generate_experiment(self.experiment)
+        namespace = self.experiment.config["output_namespace"]
+        self.processed = self.root / "data/processed" / namespace
+
+    def test_plan_uses_fixed_validation_without_fitting_or_scoring(self) -> None:
+        with (patch("smartlighting_ml.compare_models.fit_poisson", side_effect=AssertionError("treinou")),
+              patch("smartlighting_ml.compare_models.calculate_metrics", side_effect=AssertionError("avaliou"))):
+            report = plan_learning_curve(self.processed, self.experiment)
+        self.assertEqual(len(report["datasets"]), 6)
+        self.assertEqual(len(report["cohorts"]), 12)
+        self.assertEqual(report["planned_model_fits"], 12)
+        self.assertEqual(report["planned_model_evaluations"], 24)
+        self.assertEqual(report["planned_baseline_evaluations"], 36)
+        self.assertFalse(report["model_training_performed"])
+        self.assertFalse(report["model_selection_performed"])
+        self.assertFalse(report["final_test_evaluated"])
+        self.assertEqual({row["validation_examples"] for row in report["cohorts"]}, {576})
+        self.assertEqual(len({row["validation_identity_sha256"] for row in report["cohorts"]}), 1)
+        for row in report["cohorts"]:
+            self.assertEqual(row["training_examples"], {1: 576, 2: 1128}[row["training_days"]])
+            self.assertEqual(row["validation_start_local"], "2025-01-03T00:00:00-03:00")
+            self.assertEqual(row["validation_end_local_exclusive"], "2025-01-04T00:00:00-03:00")
+            self.assertEqual(row["final_test_examples_reserved"], 576)
+
+    def test_plan_rejects_data_changed_since_generation(self) -> None:
+        path = self.processed / "development/seed_42/examples.csv"
+        with path.open("ab") as stream:
+            stream.write(b"\n")
+        with self.assertRaisesRegex(ValueError, "Arquivo alterado"):
+            plan_learning_curve(self.processed, self.experiment)
+
+    def test_plan_requires_complete_generation(self) -> None:
+        path = self.experiment.resolve_path(plan_generation(self.experiment)["report_path"])
+        report = json.loads(path.read_text(encoding="utf-8"))
+        report["runs"].pop()
+        path.write_text(json.dumps(report), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "todas as bases"):
+            plan_learning_curve(self.processed, self.experiment)
+
+    def test_identity_rejects_missing_or_duplicated_window(self) -> None:
+        start = datetime(2025, 1, 1, tzinfo=UTC)
+        end = start + timedelta(minutes=30)
+        rows = [{"zone_id": "Z01", "prediction_at_utc": start + timedelta(minutes=15 * index)}
+                for index in range(2)]
+        self.assertEqual(_cohort_identity(rows, {"Z01"}, start, end)["examples"], 2)
+        for invalid in (rows[:1], [rows[0], rows[0]]):
+            with self.assertRaises(ValueError):
+                _cohort_identity(invalid, {"Z01"}, start, end)
 
 
 class ExperimentComparisonTests(unittest.TestCase):

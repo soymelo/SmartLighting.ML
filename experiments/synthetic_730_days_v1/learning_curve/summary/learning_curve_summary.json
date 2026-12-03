@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "experiment_id": "synthetic_730_days_v1",
+  "created_at_utc": "2026-12-03T21:26:31.938045+00:00",
+  "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+  "comparison_report_sha256": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+  "summary_code_sha256": "ad80dded062028d8686c3cbb8731ef1e690ed22f8f2c26a89819d0701c549218",
+  "matplotlib_version": "3.11.2",
+  "source_model_evaluations": 48,
+  "source_baseline_evaluations": 72,
+  "table_rows": {
+    "metrics_summary": 20
+  },
+  "artifacts_sha256": {
+    "metrics_summary.csv": "042d865f53fdea7bda9fdbb5fb11b1c7e8820e06dcc088d12afe2738368a424e",
+    "learning_curve_brier.png": "df8b4b69128a0823b593f176deb2d8b48eddcb27e3d4fdd8a9aeb89fb8edd21c",
+    "learning_curve_brier.svg": "9844891cab16cdd8427d21de60ba056176b6728107bda41342e6df433b01c711"
+  },
+  "indicated_candidate": "persistent_activity",
+  "model_training_performed": false,
+  "final_test_used": false,
+  "aggregation": "Média com peso igual dos cenários dentro de cada semente; média e desvio padrão amostral entre sementes.",
+  "limitations": [
+    "As barras são descritivas e não são intervalos de confiança nem testes de significância.",
+    "A referência zona_hora usa identidade de zona; a regressão geral não usa essa variável.",
+    "Resultados de dados sintéticos e validação; não são resultados do teste final ou de condições reais."
+  ]
+}

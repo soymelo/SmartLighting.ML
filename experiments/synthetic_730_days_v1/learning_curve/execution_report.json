@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "stage": "4.2",
+  "started_at_utc": "2026-12-03T21:01:06.796573+00:00",
+  "command": [
+    "C:\\Desenvolvedor\\TCCIluminacaoInteligente\\SmartLighting.ML\\.venv\\Scripts\\python.exe",
+    "-m",
+    "smartlighting_ml.compare_models",
+    "--experiment",
+    "config/experiment_730_days.json",
+    "--learning-curve",
+    "--output",
+    "experiments\\synthetic_730_days_v1\\learning_curve\\model_comparison.json"
+  ],
+  "python_version": "3.13.14",
+  "scikit_learn_version": "1.9.1",
+  "thread_limits": {
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "cohort_plan_sha256": "b96ca9b1f73103480a1b8d0fddc3afee70f8ccc464ac36be422952355bc0e314",
+  "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+  "source_files_sha256": {
+    "src/smartlighting_ml/compare_models.py": "e5cc53ca6349c9f13218d59afcef219ad25d290a4173650b6a07d57dfe4fb496",
+    "src/smartlighting_ml/model.py": "f216916ccf124f61775b9b8a5a398810586c8d3d20b4f75621205744f10bd96e",
+    "src/smartlighting_ml/evaluate.py": "181126d8cbabb2b995e4a1c45029b51f288770d09cddf667ef7496525312328d",
+    "src/smartlighting_ml/dimming_policy.py": "292a197e7c1aa2b18d1056b89d095753a2692ff1ca754c76495a2e1a51605f69"
+  },
+  "git_head": "f35a93636f8437760e95ba6c4f501fe5819face3",
+  "working_tree_dirty": true,
+  "finished_at_utc": "2026-12-03T21:01:50.607654+00:00",
+  "elapsed_seconds": 43.7330598999979,
+  "exit_code": 0,
+  "status": "complete",
+  "training_output_sha256": "86225c7137fc0000d7bd8ae517e3deab58ac8279d9d5efe5030418543e7aa0fe",
+  "model_comparison_sha256": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be"
+}

@@ -9,6 +9,9 @@ description = "Geracao, preparacao e avaliacao de dados para dimerizacao adaptat
 requires-python = ">=3.11"
 dependencies = ["scikit-learn==1.9.1"]
 
+[project.optional-dependencies]
+reports = ["matplotlib==3.11.2"]
+
 [project.scripts]
 smartlighting-generate = "smartlighting_ml.generate:main"
 smartlighting-generate-experiment = "smartlighting_ml.generate_experiment:main"
@@ -23,6 +26,7 @@ smartlighting-zone-windows = "smartlighting_ml.zone_windows:main"
 smartlighting-evaluate-luminaires = "smartlighting_ml.evaluate_luminaires:main"
 smartlighting-zone-rest = "smartlighting_ml.zone_rest:main"
 smartlighting-compare-models = "smartlighting_ml.compare_models:main"
+smartlighting-summarize-learning-curve = "smartlighting_ml.summarize_learning_curve:main"
 smartlighting-export-firmware = "smartlighting_ml.export_firmware:main"
 smartlighting-evaluate-holdout = "smartlighting_ml.evaluate_holdout:main"
 smartlighting-evaluate-final = "smartlighting_ml.evaluate_final:main"

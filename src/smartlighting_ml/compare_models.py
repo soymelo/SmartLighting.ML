@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import math
+from datetime import UTC, date, datetime, time, timedelta, timezone
 from pathlib import Path
 from statistics import fmean, stdev
 
@@ -15,6 +17,7 @@ from smartlighting_ml.evaluate import (
     split_chronologically, split_experiment,
 )
 from smartlighting_ml.experiment import Experiment, dataset_context, load_experiment
+from smartlighting_ml.generate_experiment import plan_generation
 from smartlighting_ml.model import fit_poisson
 
 
@@ -173,6 +176,110 @@ def validate_selection_report(report: dict, experiment: Experiment) -> str:
     return selected
 
 
+def _cohort_identity(rows: list[dict], zones: set[str], start: datetime, end: datetime) -> dict:
+    """Confere a grade de zona/horário sem calcular estatísticas dos alvos."""
+    step = timedelta(minutes=15)
+    expected = len(zones) * ((end - start) // step)
+    if len(rows) != expected:
+        raise ValueError("Quantidade de exemplos incompatível com o intervalo do recorte.")
+    next_by_zone = {zone: start for zone in zones}
+    digest = hashlib.sha256()
+    for row in rows:
+        zone, timestamp = row["zone_id"], row["prediction_at_utc"]
+        if zone not in next_by_zone or timestamp != next_by_zone[zone] or timestamp >= end:
+            raise ValueError("Recorte com lacuna, duplicação ou horário fora da fronteira prevista.")
+        next_by_zone[zone] += step
+        digest.update(f"{zone}|{timestamp.isoformat()}\n".encode("utf-8"))
+    if any(timestamp != end for timestamp in next_by_zone.values()):
+        raise ValueError("O recorte não cobre todas as zonas até a fronteira prevista.")
+    return {"examples": len(rows), "identity_sha256": digest.hexdigest(),
+            "first_prediction_utc": start.isoformat(), "last_prediction_utc": (end - step).isoformat()}
+
+
+def plan_learning_curve(processed_dir: Path, experiment: Experiment) -> dict:
+    """Confere os recortes e a validação comum sem ajustar ou selecionar modelos."""
+    config = experiment.config
+    generation_path = experiment.resolve_path(plan_generation(experiment)["report_path"])
+    generation_source = generation_path.read_bytes()
+    generation = json.loads(generation_source)
+    expected = {(scenario, seed) for scenario in experiment.scenarios for seed in config["generation"]["seeds"]}
+    identities = [(run["scenario_id"], run["seed"]) for run in generation["runs"]]
+    if (generation.get("status") != "complete" or generation.get("experiment_config_sha256") != experiment.config_sha256
+            or len(identities) != len(expected) or set(identities) != expected):
+        raise ValueError("O planejamento exige todas as bases geradas na mesma configuração.")
+    source_runs = {(run["scenario_id"], run["seed"]): run for run in generation["runs"]}
+    sizes = sorted(set(config["learning_curve"]["training_days"] + [experiment.training_days]))
+    datasets, cohorts = [], []
+    for scenario in experiment.scenarios:
+        zones = {sensor["zone_id"] for sensor in experiment.scenarios[scenario]["sensors"]}
+        for seed in config["generation"]["seeds"]:
+            source_run = source_runs[(scenario, seed)]
+            if source_run.get("status") != "complete":
+                raise ValueError("Uma execução de geração não está concluída.")
+            for relative_path, expected_hash in source_run["files_sha256"].items():
+                with experiment.resolve_path(relative_path).open("rb") as stream:
+                    if hashlib.file_digest(stream, "sha256").hexdigest() != expected_hash:
+                        raise ValueError(f"Arquivo alterado desde a geração: {relative_path}.")
+            input_dir = processed_dir / scenario / f"seed_{seed}"
+            metadata, examples = load_examples(input_dir)
+            training, validation, final_test = split_experiment(examples, metadata, experiment)
+            context = dataset_context(input_dir, metadata, experiment)
+            if (metadata["scenario_id"] != scenario or metadata["seed"] != seed
+                    or any(context[field] != source_run[field]
+                           for field in ("input_examples_sha256", "input_metadata_sha256"))):
+                raise ValueError("A identificação da base diverge da geração registrada.")
+            local_tz = timezone(timedelta(hours=metadata["utc_offset_hours"]))
+            start = datetime.combine(date.fromisoformat(metadata["start_local"]), time.min, local_tz)
+            validation_start = start + timedelta(days=experiment.training_days)
+            test_start = start + timedelta(days=experiment.final_refit_days)
+            end = start + timedelta(days=metadata["days"])
+            validation_identity = _cohort_identity(validation, zones, validation_start.astimezone(UTC), test_start.astimezone(UTC))
+            final_identity = _cohort_identity(final_test, zones, test_start.astimezone(UTC), end.astimezone(UTC))
+            datasets.append(context | {"validation": validation_identity,
+                                       "final_test_examples_reserved": final_identity["examples"]})
+            for days in sizes:
+                selected = training if days == experiment.training_days else select_training_window(
+                    training, metadata, experiment, days,
+                )
+                nominal_start = validation_start - timedelta(days=days)
+                # A primeira hora da base é histórico inicial. Os recortes
+                # posteriores já possuem esse histórico antes de seu início.
+                available_start = max(nominal_start, start + timedelta(hours=1))
+                identity = _cohort_identity(selected, zones, available_start.astimezone(UTC), validation_start.astimezone(UTC))
+                cohorts.append({
+                    "scenario_id": scenario, "seed": seed, "training_days": days,
+                    "training_examples": identity["examples"],
+                    "training_start_local": nominal_start.isoformat(),
+                    "training_end_local_exclusive": validation_start.isoformat(),
+                    "first_training_prediction_utc": identity["first_prediction_utc"],
+                    "last_training_prediction_utc": identity["last_prediction_utc"],
+                    "training_identity_sha256": identity["identity_sha256"],
+                    "validation_examples": validation_identity["examples"],
+                    "validation_start_local": validation_start.isoformat(),
+                    "validation_end_local_exclusive": test_start.isoformat(),
+                    "validation_identity_sha256": validation_identity["identity_sha256"],
+                    "final_test_examples_reserved": final_identity["examples"],
+                })
+            del examples, training, validation, final_test, selected
+    fits = len(config["selection"]["candidate_training_scenarios"]) * len(config["generation"]["seeds"]) * len(sizes)
+    return {
+        "schema_version": 1, "experiment_id": config["experiment_id"],
+        "experiment_config_sha256": experiment.config_sha256,
+        "generation_report_sha256": hashlib.sha256(generation_source).hexdigest(),
+        "planner_code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "created_at_utc": datetime.now(UTC).isoformat(), "training_sizes_days": sizes,
+        "datasets": datasets, "cohorts": cohorts, "planned_model_fits": fits,
+        "planned_model_evaluations": fits * len(config["selection"]["evaluation_scenarios"]),
+        "planned_baseline_evaluations": len(config["evaluation"]["baselines"]) * len(config["selection"]["evaluation_scenarios"])
+                                       * len(config["generation"]["seeds"]) * len(sizes),
+        "same_validation_across_training_sizes": True,
+        "model_training_performed": False, "model_selection_performed": False, "final_test_evaluated": False,
+        "notes": ["As identidades dos recortes usam somente zona e horário; os hashes dos arquivos identificam os respectivos valores.",
+                  "A conferência do teste final é estrutural, sem métricas ou escolha de candidatos.",
+                  "Os recortes de 21, 90 e 365 dias são comparações de volume; os candidatos de seleção continuam com 550 dias no protocolo atual."],
+    }
+
+
 def compare_experiment(
     processed_dir: Path, experiment: Experiment, *, include_learning_curve: bool = False,
 ) -> dict:
@@ -258,6 +365,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--experiment", type=Path)
     parser.add_argument("--learning-curve", action="store_true")
+    parser.add_argument("--plan", action="store_true")
     args = parser.parse_args()
     if args.experiment:
         if args.policy:
@@ -265,6 +373,24 @@ def main() -> None:
         experiment = load_experiment(args.experiment)
         namespace = experiment.config["output_namespace"]
         processed_dir = args.processed_dir or experiment.resolve_path(f"data/processed/{namespace}")
+        if args.plan:
+            if args.learning_curve:
+                parser.error("Use --plan para conferir os recortes ou --learning-curve para executar os ajustes.")
+            output = args.output or experiment.resolve_path(f"experiments/{namespace}/learning_curve/cohort_plan.json")
+            table_path = output.with_suffix(".csv")
+            if output.suffix != ".json" or output.exists() or table_path.exists():
+                parser.error("Use saídas novas e extensão .json para preservar o planejamento.")
+            report = plan_learning_curve(processed_dir, experiment)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with table_path.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(report["cohorts"][0]))
+                writer.writeheader()
+                writer.writerows(report["cohorts"])
+            report["cohort_table_sha256"] = hashlib.sha256(table_path.read_bytes()).hexdigest()
+            output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+            print(f"Recortes conferidos: {len(report['cohorts'])}; ajustes planejados: {report['planned_model_fits']}; nenhum treinamento executado.")
+            print(f"Plano: {output}")
+            return
         output = args.output or experiment.resolve_path(f"data/evaluated/{namespace}/model_comparison.json")
         if output.exists():
             parser.error("O relatório de saída já existe; informe outro caminho para preservar a seleção.")
@@ -274,7 +400,7 @@ def main() -> None:
         print(f"Selecionado: {report['selected_scenario']} | semente de exportação: {report['deployment_seed']}")
         print(f"Relatório de validação: {output}")
         return
-    if args.learning_curve:
+    if args.learning_curve or args.plan:
         parser.error("Informe --experiment para avaliar a curva de aprendizado.")
     output = args.output or Path("data/evaluated/model_comparison.json")
     report = compare_models(args.processed_dir or Path("data/processed"), args.policy or Path("config/dimming_policy.json"))
