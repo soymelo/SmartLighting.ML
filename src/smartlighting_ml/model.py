@@ -63,12 +63,19 @@ class PoissonModel:
         }
 
 
-def fit_poisson(rows: list[dict], history_minutes: tuple[int, ...]) -> PoissonModel:
+def fit_poisson(
+    rows: list[dict], history_minutes: tuple[int, ...], *,
+    alpha: float = 0.001, max_iter: int = 1000, tol: float = 1e-8,
+) -> PoissonModel:
     """Treina um modelo compartilhado por todas as zonas, inclusive futuras."""
     if not rows or not history_minutes or any(minutes not in HISTORY_COLUMNS for minutes in history_minutes):
         raise ValueError("Treino e histórico válidos são obrigatórios.")
     if len(set(history_minutes)) != len(history_minutes):
         raise ValueError("Históricos duplicados.")
+    if (type(alpha) not in (int, float) or not math.isfinite(alpha) or alpha < 0
+            or type(max_iter) is not int or max_iter <= 0
+            or type(tol) not in (int, float) or not math.isfinite(tol) or tol <= 0):
+        raise ValueError("Parâmetros de regularização e otimização inválidos.")
     size = 1 + 24 + 1 + len(history_minutes)
     template = PoissonModel(history_minutes, [0.0] * size)
     matrix = []
@@ -79,7 +86,7 @@ def fit_poisson(rows: list[dict], history_minutes: tuple[int, ...]) -> PoissonMo
                 values[index - 1] = value
         matrix.append(values)
     targets = [row["next_15m_count"] for row in rows]
-    regressor = PoissonRegressor(alpha=0.001, max_iter=1000, tol=1e-8)
+    regressor = PoissonRegressor(alpha=alpha, max_iter=max_iter, tol=tol)
     regressor.fit(matrix, targets)
     return PoissonModel(history_minutes, [float(regressor.intercept_), *map(float, regressor.coef_)])
 

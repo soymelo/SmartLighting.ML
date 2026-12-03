@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from sklearn.linear_model import PoissonRegressor
 
@@ -12,6 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ModelTests(unittest.TestCase):
+    def test_optimizer_parameters_are_applied_and_invalid_values_rejected(self) -> None:
+        rows = [{"local_hour": 19, "local_weekday": 0, "previous_30m_count": recent,
+                 "next_15m_count": target} for recent, target in ((0, 0), (1, 1), (3, 2))]
+        with patch("smartlighting_ml.model.PoissonRegressor", wraps=PoissonRegressor) as factory:
+            fit_poisson(rows, (30,), alpha=0.02, max_iter=200, tol=1e-6)
+        factory.assert_called_once_with(alpha=0.02, max_iter=200, tol=1e-6)
+        for settings in ({"alpha": -1}, {"alpha": True}, {"max_iter": 0},
+                         {"max_iter": True}, {"tol": 0}, {"tol": float("nan")}):
+            with self.subTest(settings=settings):
+                with self.assertRaisesRegex(ValueError, "Parâmetros"):
+                    fit_poisson(rows, (30,), **settings)
+
     def test_probability_and_nonnegative_count(self) -> None:
         model = PoissonModel((15,), [0.0] * 27)
         row = {"zone_id": "Z01", "local_hour": 19, "local_weekday": 0, "previous_15m_count": 0}

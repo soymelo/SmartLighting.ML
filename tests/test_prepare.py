@@ -65,6 +65,7 @@ class PrepareTests(unittest.TestCase):
             self.assertEqual(summary["window_count"], 6 * 96)
             self.assertEqual(summary["example_count"], 6 * 92)
             self.assertEqual(summary["source"], "synthetic")
+            self.assertEqual(summary["seed"], 42)
             self.assertEqual(sum(int(row["activation_count"]) for row in windows), summary["event_count"])
             self.assertEqual(sum(int(row["activation_count"]) == 0 for row in windows), summary["zero_window_count"])
             self.assertEqual(len(examples), 6 * 92)
@@ -79,6 +80,25 @@ class PrepareTests(unittest.TestCase):
             invalid["sensors"][0]["zone_id"] = "WRONG"
             with self.assertRaisesRegex(ValueError, "Sensor ou zona"):
                 read_events(generated / "sensor_events.csv", invalid, metadata)
+
+    def test_rejects_missing_or_noninteger_seed_before_writing_outputs(self) -> None:
+        with tempfile.TemporaryDirectory(dir=ROOT) as directory:
+            generated = Path(directory) / "generated"
+            output = Path(directory) / "processed"
+            generate_dataset(self.scenario, date(2026, 9, 1), 1, 43, generated)
+            path = generated / "metadata.json"
+            original = json.loads(path.read_text(encoding="utf-8"))
+            for value in (None, True, 43.0, "43"):
+                with self.subTest(seed=value):
+                    changed = dict(original)
+                    if value is None:
+                        del changed["seed"]
+                    else:
+                        changed["seed"] = value
+                    path.write_text(json.dumps(changed), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "semente inteira"):
+                        write_dataset(self.scenario, generated, output)
+                    self.assertFalse(output.exists())
 
     def test_rejects_events_from_an_older_scenario(self) -> None:
         with tempfile.TemporaryDirectory(dir=ROOT) as directory:

@@ -12,6 +12,7 @@ from pathlib import Path
 from statistics import fmean
 
 from smartlighting_ml.generate import WINDOW_MINUTES
+from smartlighting_ml.experiment import Experiment, validate_dataset
 from smartlighting_ml.prepare import EXAMPLE_COLUMNS
 
 ACTIVITY_THRESHOLD = 0.20
@@ -62,7 +63,7 @@ def split_chronologically(
 ) -> tuple[list[dict], list[dict], datetime]:
     """Treina com os primeiros dias locais e testa somente nos dias seguintes."""
     days = metadata["days"]
-    if not isinstance(train_days, int) or not 0 < train_days < days:
+    if type(train_days) is not int or not 0 < train_days < days:
         raise ValueError("train_days deve ficar entre 1 e days - 1.")
     local_tz = timezone(timedelta(hours=metadata["utc_offset_hours"]))
     cutoff_day = date.fromisoformat(metadata["start_local"]) + timedelta(days=train_days)
@@ -72,6 +73,52 @@ def split_chronologically(
     if not train or not test:
         raise ValueError("A divisão temporal deixou treino ou teste vazio.")
     return train, test, cutoff
+
+
+def _experiment_start(metadata: dict, experiment: Experiment) -> datetime:
+    validate_dataset(metadata, experiment)
+    local_tz = timezone(timedelta(hours=metadata["utc_offset_hours"]))
+    return datetime.combine(date.fromisoformat(metadata["start_local"]), time.min, local_tz).astimezone(UTC)
+
+
+def _check_example_period(examples: list[dict], start: datetime, end: datetime) -> None:
+    for row in examples:
+        timestamp = row.get("prediction_at_utc")
+        if (not isinstance(timestamp, datetime) or timestamp.utcoffset() is None
+                or not start <= timestamp < end):
+            raise ValueError("Exemplo sem fuso horário ou fora do período permitido.")
+
+
+def split_experiment(
+    examples: list[dict], metadata: dict, experiment: Experiment,
+) -> tuple[list[dict], list[dict], list[dict]]:
+    """Separa treino, validação e teste sem ajustar modelos ou calcular métricas."""
+    start = _experiment_start(metadata, experiment)
+    _check_example_period(examples, start, start + timedelta(days=metadata["days"]))
+    development, final_test, _ = split_chronologically(
+        examples, metadata, experiment.final_refit_days,
+    )
+    training, validation, _ = split_chronologically(
+        development, metadata, experiment.training_days,
+    )
+    return training, validation, final_test
+
+
+def select_training_window(
+    training: list[dict], metadata: dict, experiment: Experiment, training_days: int,
+) -> list[dict]:
+    """Recorta o histórico terminando sempre no início da mesma validação."""
+    start = _experiment_start(metadata, experiment)
+    if (type(training_days) is not int
+            or training_days not in experiment.config["learning_curve"]["training_days"]):
+        raise ValueError("Duração não prevista na curva de aprendizado.")
+    end = start + timedelta(days=experiment.training_days)
+    _check_example_period(training, start, end)
+    window_start = end - timedelta(days=training_days)
+    selected = [row for row in training if row["prediction_at_utc"] >= window_start]
+    if not selected:
+        raise ValueError("O intervalo selecionado deixou o treinamento vazio.")
+    return selected
 
 
 def hour_zone_predictions(train: list[dict], test: list[dict]) -> list[tuple[float, float]]:

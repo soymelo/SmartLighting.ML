@@ -114,6 +114,8 @@ def write_dataset(scenario: dict, input_dir: Path, output_dir: Path) -> tuple[Pa
             or metadata.get("utc_offset_hours") != scenario["utc_offset_hours"]
             or metadata.get("sensor_count") != len(scenario["sensors"])):
         raise ValueError("Cenário e metadados gerados não conferem.")
+    if type(metadata.get("seed")) is not int:
+        raise ValueError("Os metadados gerados devem informar uma semente inteira.")
     events = read_events(input_dir / "sensor_events.csv", scenario, metadata)
     windows = build_windows(events, scenario, metadata)
     examples = build_examples(windows, scenario)
@@ -128,6 +130,7 @@ def write_dataset(scenario: dict, input_dir: Path, output_dir: Path) -> tuple[Pa
             writer.writerows(rows)
     summary = {
         "source": metadata["source"],
+        "seed": metadata["seed"],
         "scenario_id": scenario["scenario_id"],
         "scenario_sha256": metadata["scenario_sha256"],
         "start_local": metadata["start_local"],
