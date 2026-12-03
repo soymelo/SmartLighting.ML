@@ -1,0 +1,3 @@
+scenario_id,baseline_runs,current_runs,baseline_days_per_run,current_days_per_run,baseline_event_count,current_event_count,event_count_ratio,baseline_window_count,current_window_count,window_count_ratio,baseline_example_count,current_example_count,example_count_ratio
+development,1,3,42,730,3230,166990,51.69969040247678,24192,1261440,52.142857142857146,24168,1261368,52.19165839126117
+persistent_activity,1,3,42,730,3788,192067,50.70406546990496,24192,1261440,52.142857142857146,24168,1261368,52.19165839126117

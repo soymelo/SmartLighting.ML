@@ -231,12 +231,143 @@ def characterize_experiment(experiment: Experiment, *, output_dir: Path | None =
     return report
 
 
+def summarize_expansion(experiment: Experiment, *, output_dir: Path | None = None) -> dict:
+    """Consolida volumes históricos e atuais; não compara desempenho de modelos."""
+    config = experiment.config
+    base = f"experiments/{config['output_namespace']}"
+    output_dir = output_dir or experiment.resolve_path(f"{base}/expansion_summary")
+    if output_dir.exists() and (not output_dir.is_dir() or any(output_dir.iterdir())):
+        raise ValueError("O diretório de consolidação deve estar vazio para preservar os resultados.")
+    paths = {"baseline": experiment.resolve_path(config["baseline_manifest"]),
+             "generation": experiment.resolve_path(f"{base}/generation_report.json"),
+             "characterization": experiment.resolve_path(f"{base}/characterization/dataset_characterization.json")}
+    contents = {name: path.read_bytes() for name, path in paths.items()}
+    baseline, generation, characterization = (json.loads(contents[name]) for name in paths)
+    if (generation.get("status") != "complete"
+            or generation.get("experiment_config_sha256") != experiment.config_sha256
+            or characterization.get("experiment_config_sha256") != experiment.config_sha256
+            or characterization.get("generation_report_sha256") != hashlib.sha256(contents["generation"]).hexdigest()
+            or characterization.get("analysis_partitions") != ["training", "validation"]
+            or characterization.get("final_test_analyzed") is not False):
+        raise ValueError("Relatórios de geração e caracterização incompatíveis ou incompletos.")
+    jobs = plan_generation(experiment)["jobs"]
+    expected = {(job["scenario_id"], job["seed"]) for job in jobs}
+    for source in (generation, characterization):
+        identities = [(run["scenario_id"], run["seed"]) for run in source["runs"]]
+        if len(identities) != len(expected) or set(identities) != expected:
+            raise ValueError("A consolidação exige as seis execuções previstas nos relatórios.")
+    for item in baseline["preserved_files"]:
+        if _sha256(experiment.resolve_path(item["snapshot"])) != item["sha256"]:
+            raise ValueError(f"Referência histórica alterada: {item['snapshot']}.")
+    for filename, digest in characterization["tables_sha256"].items():
+        if _sha256(paths["characterization"].parent / filename) != digest:
+            raise ValueError(f"Tabela de caracterização alterada: {filename}.")
+
+    per_run, scenario_totals, protocols = [], [], []
+    scenario_names = list(experiment.scenarios)
+    for scenario_id in scenario_names:
+        previous = baseline["scenarios"][scenario_id]
+        preserved = paths["baseline"].parent
+        raw = json.loads((preserved / f"data/generated/{scenario_id}/metadata.json").read_text(encoding="utf-8"))
+        processed = json.loads((preserved / f"data/processed/{scenario_id}/metadata.json").read_text(encoding="utf-8"))
+        if (previous["seed"] != raw["seed"] or previous["event_count"] != raw["event_count"]
+                or any(previous[field] != processed[field] for field in ("days", "window_count", "example_count"))):
+            raise ValueError("As quantidades da referência histórica não correspondem aos metadados preservados.")
+        current = [run for run in generation["runs"] if run["scenario_id"] == scenario_id]
+        zones = len({sensor["zone_id"] for sensor in experiment.scenarios[scenario_id]["sensors"]})
+        for run in current:
+            if run["status"] != "complete" or run["scenario_sha256"] != previous["scenario_sha256"]:
+                raise ValueError("As hipóteses dos cenários mudaram ou uma execução está incompleta.")
+            described = next(item for item in characterization["runs"]
+                             if (item["scenario_id"], item["seed"]) == (scenario_id, run["seed"]))
+            if any(described[field] != run[field] for field in ("input_examples_sha256", "input_metadata_sha256")):
+                raise ValueError("A caracterização não corresponde às bases registradas na geração.")
+            row = {"scenario_id": scenario_id, "baseline_seed": previous["seed"], "current_seed": run["seed"],
+                   "baseline_days": previous["days"], "current_days": run["days"]}
+            for metric in ("event_count", "window_count", "example_count"):
+                before, after = previous[metric], run[metric]
+                row.update({f"baseline_{metric}": before, f"current_{metric}": after,
+                            f"{metric}_increase": after - before, f"{metric}_ratio": after / before})
+            row["baseline_events_per_day"] = previous["event_count"] / previous["days"]
+            row["current_events_per_day"] = run["event_count"] / run["days"]
+            per_run.append(row)
+        aggregate = {"scenario_id": scenario_id, "baseline_runs": 1, "current_runs": len(current),
+                     "baseline_days_per_run": previous["days"], "current_days_per_run": config["generation"]["days"]}
+        for metric in ("event_count", "window_count", "example_count"):
+            before, after = previous[metric], sum(run[metric] for run in current)
+            aggregate.update({f"baseline_{metric}": before, f"current_{metric}": after,
+                              f"{metric}_ratio": after / before})
+        scenario_totals.append(aggregate)
+        old_train, old_validation = previous["initial_training_days"], previous["validation_days"]
+        old_test = previous["final_test_days_reserved_in_selection"]
+        protocols.append({"scenario_id": scenario_id, "version": "baseline", "runs": 1,
+                          "days_per_run": previous["days"], "initial_training_days": old_train,
+                          "validation_days": old_validation, "final_refit_days": previous["final_refit_days"],
+                          "final_test_days": old_test, "training_examples_per_run": (old_train * 96 - 4) * zones,
+                          "validation_examples_per_run": old_validation * 96 * zones,
+                          "final_refit_examples_per_run": (previous["final_refit_days"] * 96 - 4) * zones,
+                          "final_test_examples_per_run": old_test * 96 * zones,
+                          "final_test_status": "reserved_without_preserved_metrics_for_final_weights"})
+        protocols.append({"scenario_id": scenario_id, "version": "current", "runs": len(current),
+                          "days_per_run": config["generation"]["days"], "initial_training_days": experiment.training_days,
+                          "validation_days": experiment.validation_days, "final_refit_days": experiment.final_refit_days,
+                          "final_test_days": config["temporal_split"]["final_test_days"],
+                          "training_examples_per_run": current[0]["partition_examples"]["training"],
+                          "validation_examples_per_run": current[0]["partition_examples"]["validation"],
+                          "final_refit_examples_per_run": sum(current[0]["partition_examples"][name] for name in ("training", "validation")),
+                          "final_test_examples_per_run": current[0]["partition_examples"]["final_test"],
+                          "final_test_status": "reserved_for_separate_evaluation"})
+    totals = {"baseline_runs": len(scenario_names), "current_runs": len(generation["runs"])}
+    for metric in ("event_count", "window_count", "example_count"):
+        before = sum(baseline["scenarios"][scenario][metric] for scenario in scenario_names)
+        after = sum(run[metric] for run in generation["runs"])
+        totals.update({f"baseline_{metric}": before, f"current_{metric}": after,
+                       f"{metric}_increase": after - before, f"{metric}_ratio": after / before})
+    report = {
+        "schema_version": 1, "experiment_id": config["experiment_id"], "source": "synthetic",
+        "experiment_config_sha256": experiment.config_sha256, "summary_code_sha256": _sha256(Path(__file__)),
+        "created_at_utc": datetime.now(UTC).isoformat(),
+        "source_reports_sha256": {name: hashlib.sha256(content).hexdigest() for name, content in contents.items()},
+        "totals": totals, "per_run": per_run, "scenario_totals": scenario_totals, "temporal_protocol": protocols,
+        "characterization_summary": characterization["seed_summary"],
+        "scenario_assumptions_unchanged": True, "model_training_performed": False,
+        "performance_gain_established": False, "final_test_evaluated_by_this_step": False,
+        "limitations": [
+            "A comparação de volume usa as bases geradas completas; a caracterização comportamental continua restrita a treino e validação.",
+            "A referência tem uma semente por cenário; a base atual tem três. A razão agregada inclui duração maior e mais repetições.",
+            "As razões por execução estão na tabela per_run; repetições não representam novos ambientes reais.",
+            "Os períodos de calendário e validação mudaram. As métricas históricas não são comparáveis diretamente às de uma nova avaliação.",
+            "Mais dias não acrescentam sazonalidade ou condições reais ausentes do gerador, cujas hipóteses foram mantidas.",
+            "Não há demonstração de melhora preditiva, generalização real ou economia elétrica nesta consolidação.",
+        ],
+    }
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report["tables_sha256"] = {}
+    for name, rows in (("per_run_comparison", per_run), ("scenario_totals", scenario_totals), ("temporal_protocol", protocols)):
+        path = output_dir / f"{name}.csv"
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        report["tables_sha256"][path.name] = _sha256(path)
+    (output_dir / "expansion_summary.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n",
+    )
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--experiment", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--summarize-expansion", action="store_true")
     args = parser.parse_args()
-    report = characterize_experiment(load_experiment(args.experiment), output_dir=args.output_dir)
+    experiment = load_experiment(args.experiment)
+    if args.summarize_expansion:
+        report = summarize_expansion(experiment, output_dir=args.output_dir)
+        print(f"Ampliação consolidada: {report['totals']['baseline_example_count']} -> {report['totals']['current_example_count']} exemplos; sem comparação preditiva.")
+        return
+    report = characterize_experiment(experiment, output_dir=args.output_dir)
     print(f"Caracterização concluída: {len(report['runs'])} bases; treino e validação; teste final excluído.")
 
 

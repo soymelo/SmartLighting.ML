@@ -1,0 +1,5 @@
+scenario_id,version,runs,days_per_run,initial_training_days,validation_days,final_refit_days,final_test_days,training_examples_per_run,validation_examples_per_run,final_refit_examples_per_run,final_test_examples_per_run,final_test_status
+development,baseline,1,42,21,7,28,14,12072,4032,16104,8064,reserved_without_preserved_metrics_for_final_weights
+development,current,3,730,550,90,640,90,316776,51840,368616,51840,reserved_for_separate_evaluation
+persistent_activity,baseline,1,42,21,7,28,14,12072,4032,16104,8064,reserved_without_preserved_metrics_for_final_weights
+persistent_activity,current,3,730,550,90,640,90,316776,51840,368616,51840,reserved_for_separate_evaluation

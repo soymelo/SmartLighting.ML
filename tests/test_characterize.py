@@ -4,9 +4,10 @@ import csv
 import hashlib
 import json
 import unittest
+from pathlib import Path
 
 from experiment_fixtures import small_experiment
-from smartlighting_ml.characterize import CountSummary, characterize_dataset, characterize_experiment
+from smartlighting_ml.characterize import CountSummary, characterize_dataset, characterize_experiment, summarize_expansion
 from smartlighting_ml.generate_experiment import generate_experiment, plan_generation
 
 
@@ -127,3 +128,80 @@ class CharacterizationTests(unittest.TestCase):
                 self.assertAlmostEqual(sum(float(row["window_share"]) for row in selected), 1)
         self.assertTrue(all(row["seed_count"] == 3 for row in report["seed_summary"]
                             if row["metric"] == "mean_count"))
+
+
+class ExpansionSummaryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.fixture = small_experiment(generate_data=False)
+        self.root, self.experiment, _ = self.fixture.__enter__()
+        self.addCleanup(self.fixture.__exit__, None, None, None)
+        generate_experiment(self.experiment)
+        characterize_experiment(self.experiment)
+        project = Path(__file__).resolve().parents[1]
+        manifest_path = self.experiment.config["baseline_manifest"]
+        target = self.root / manifest_path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((project / manifest_path).read_bytes())
+        manifest = json.loads(target.read_text(encoding="utf-8"))
+        for item in manifest["preserved_files"]:
+            path = self.root / item["snapshot"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((project / item["snapshot"]).read_bytes())
+        self.output = self.root / "expansion"
+
+    def test_volumes_separate_per_run_growth_from_additional_seeds(self) -> None:
+        report = summarize_expansion(self.experiment, output_dir=self.output)
+        self.assertEqual(report["totals"]["baseline_runs"], 2)
+        self.assertEqual(report["totals"]["current_runs"], 6)
+        self.assertEqual(report["totals"]["baseline_example_count"], 48336)
+        self.assertEqual(report["totals"]["current_example_count"], 13680)
+        self.assertEqual(len(report["per_run"]), 6)
+        for row in report["per_run"]:
+            self.assertEqual(row["baseline_days"], 42)
+            self.assertEqual(row["current_days"], 4)
+            self.assertEqual(row["baseline_example_count"], 24168)
+            self.assertAlmostEqual(row["example_count_ratio"], 2280 / 24168)
+        old = next(row for row in report["temporal_protocol"] if row["version"] == "baseline")
+        new = next(row for row in report["temporal_protocol"] if row["version"] == "current")
+        self.assertEqual(old["training_examples_per_run"], 12072)
+        self.assertEqual(old["final_refit_examples_per_run"], 16104)
+        self.assertEqual(new["final_refit_examples_per_run"], 1704)
+        self.assertFalse(report["performance_gain_established"])
+        self.assertFalse(report["model_training_performed"])
+        self.assertFalse((self.root / "models").exists())
+        for name, digest in report["tables_sha256"].items():
+            self.assertEqual(hashlib.sha256((self.output / name).read_bytes()).hexdigest(), digest)
+
+    def test_modified_historical_copy_is_rejected(self) -> None:
+        path = self.root / "experiments/baseline_42_days/data/processed/development/metadata.json"
+        path.write_bytes(path.read_bytes() + b"\n")
+        with self.assertRaisesRegex(ValueError, "Referência histórica alterada"):
+            summarize_expansion(self.experiment, output_dir=self.output)
+        self.assertFalse(self.output.exists())
+
+    def test_incomplete_generation_or_modified_characterization_is_rejected(self) -> None:
+        base = self.root / "experiments" / self.experiment.config["output_namespace"]
+        path = base / "characterization/partition_summary.csv"
+        original = path.read_bytes()
+        path.write_bytes(original + b"\n")
+        with self.assertRaisesRegex(ValueError, "Tabela de caracterização alterada"):
+            summarize_expansion(self.experiment, output_dir=self.output)
+        path.write_bytes(original)
+        generation = base / "generation_report.json"
+        report = json.loads(generation.read_text(encoding="utf-8"))
+        report["status"] = "partial"
+        generation.write_text(json.dumps(report), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "incompatíveis ou incompletos"):
+            summarize_expansion(self.experiment, output_dir=self.output)
+        self.assertFalse(self.output.exists())
+
+    def test_consolidation_preserves_source_reports_and_existing_summary(self) -> None:
+        source = self.root / self.experiment.config["baseline_manifest"]
+        original_source = source.read_bytes()
+        summarize_expansion(self.experiment, output_dir=self.output)
+        summary = self.output / "expansion_summary.json"
+        original_summary = summary.read_bytes()
+        with self.assertRaisesRegex(ValueError, "preservar"):
+            summarize_expansion(self.experiment, output_dir=self.output)
+        self.assertEqual(source.read_bytes(), original_source)
+        self.assertEqual(summary.read_bytes(), original_summary)
