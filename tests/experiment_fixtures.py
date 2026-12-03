@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @contextmanager
-def small_experiment():
+def small_experiment(*, candidate_scenarios=None):
     with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         root = Path(directory)
         config = json.loads((ROOT / "config/experiment_730_days.json").read_text(encoding="utf-8"))
@@ -27,6 +27,8 @@ def small_experiment():
         config["generation"]["days"] = 4
         config["temporal_split"].update(initial_training_days=2, validation_days=1, final_test_days=1)
         config["selection"]["candidate_training_days"] = 2
+        if candidate_scenarios is not None:
+            config["selection"]["candidate_training_scenarios"] = list(candidate_scenarios)
         config["learning_curve"]["training_days"] = [1, 2]
         path = root / "config/experiment.json"
         path.write_text(json.dumps(config), encoding="utf-8")
@@ -55,3 +57,16 @@ def evaluation_models(root, experiment, processed):
     train_model(input_dir, final_dir, experiment=experiment, stage="final-refit",
                 selection_report_path=selection_path)
     return selection_path, candidate_dir, final_dir, scenario
+
+
+def evaluated_models(root, experiment, processed):
+    """Inclui os dois relatórios finais exigidos para exportar a semente 42."""
+    from smartlighting_ml.evaluate_final import evaluate_final
+    selection, candidate, final, scenario = evaluation_models(root, experiment, processed)
+    reports = []
+    for evaluation_scenario in experiment.config["selection"]["evaluation_scenarios"]:
+        output = root / "final-evaluations" / evaluation_scenario
+        evaluate_final(processed / evaluation_scenario / "seed_42", final / "model.json", final / "report.json",
+                       selection, output, experiment)
+        reports.append(output / "final_report.json")
+    return selection, candidate, final, scenario, tuple(reports)
