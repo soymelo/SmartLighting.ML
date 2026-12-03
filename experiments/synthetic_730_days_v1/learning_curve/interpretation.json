@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "stage": "4.4",
+  "experiment_id": "synthetic_730_days_v1",
+  "created_at_utc": "2026-12-03T21:36:02.828027+00:00",
+  "evidence_git_commit": "1bc8326d94b121985be9fe1edbdfe7d36fd1b660",
+  "sources_sha256": {
+    "experiments/synthetic_730_days_v1/learning_curve/model_comparison.json": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+    "experiments/synthetic_730_days_v1/learning_curve/summary/metrics_summary.csv": "042d865f53fdea7bda9fdbb5fb11b1c7e8820e06dcc088d12afe2738368a424e",
+    "config/experiment_730_days.json": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc"
+  },
+  "calculation_method": {
+    "aggregation": "Média dos cenários dentro de cada semente, seguida de média entre sementes; conferida contra o CSV da etapa 4.3.",
+    "selected_minus_baseline": "Média do erro do candidato menos a média do erro da referência; negativo favorece o candidato.",
+    "relative_reduction_percent": "100 * (erro de referência - erro do candidato) / erro de referência; não é acurácia.",
+    "paired_seed_difference": "Brier do outro candidato menos Brier do indicado, nos mesmos cenários e semente; positivo favorece o indicado."
+  },
+  "learning_curve": [
+    {
+      "candidate": "development",
+      "from_training_days": 21,
+      "to_training_days": 550,
+      "brier_absolute_reduction": 0.00013295361486233281,
+      "brier_relative_reduction_percent": 0.1250944392397703,
+      "brier_non_increasing_at_every_step": true,
+      "lowest_observed_brier_training_days": 550,
+      "mae_change_last_minus_first": -0.0011397930191607841,
+      "rmse_change_last_minus_first": -0.00026817195882122835
+    },
+    {
+      "candidate": "persistent_activity",
+      "from_training_days": 21,
+      "to_training_days": 550,
+      "brier_absolute_reduction": 0.00014806115198667813,
+      "brier_relative_reduction_percent": 0.139314151379209,
+      "brier_non_increasing_at_every_step": false,
+      "lowest_observed_brier_training_days": 365,
+      "mae_change_last_minus_first": 0.003235463818259149,
+      "rmse_change_last_minus_first": -0.00034255232397040203
+    }
+  ],
+  "indicated_candidate": "persistent_activity",
+  "selection_training_days": 550,
+  "selection_rule": "Menor Brier médio entre candidatos Poisson com 550 dias; MAE e ordem declarada somente em empate exato.",
+  "other_candidate": "development",
+  "other_minus_selected_mean_brier": 1.9085441780530843e-05,
+  "paired_seed_comparison": [
+    {
+      "seed": 42,
+      "other_minus_selected_brier": 1.9584860109639335e-05
+    },
+    {
+      "seed": 43,
+      "other_minus_selected_brier": 0.00011713396946871901
+    },
+    {
+      "seed": 44,
+      "other_minus_selected_brier": -7.946250423673806e-05
+    }
+  ],
+  "indicated_candidate_lower_brier_seed_count": 2,
+  "candidate_results_by_evaluation_scenario": [
+    {
+      "evaluated_on": "development",
+      "candidate_brier_means": {
+        "development": 0.10190905904783754,
+        "persistent_activity": 0.10219854202928276
+      },
+      "lowest_brier_candidate": "development"
+    },
+    {
+      "evaluated_on": "persistent_activity",
+      "candidate_brier_means": {
+        "development": 0.11039022154425417,
+        "persistent_activity": 0.11006256767924787
+      },
+      "lowest_brier_candidate": "persistent_activity"
+    }
+  ],
+  "baseline_comparisons": [
+    {
+      "baseline": "zero",
+      "selected_minus_baseline": {
+        "brier": -0.021611857697175024,
+        "mae": 0.1007628670224412,
+        "rmse": -0.03474895309089493
+      },
+      "selected_brier_relative_reduction_percent": 16.91831026635119
+    },
+    {
+      "baseline": "ultima_janela",
+      "selected_minus_baseline": {
+        "brier": -0.10221563856137256,
+        "mae": 0.006623849532729237,
+        "rmse": -0.15204628360870615
+      },
+      "selected_brier_relative_reduction_percent": 49.06047808488568
+    },
+    {
+      "baseline": "zona_hora",
+      "selected_minus_baseline": {
+        "brier": 0.0005996390375352517,
+        "mae": 0.009255291648186642,
+        "rmse": 0.0011711903744053287
+      },
+      "selected_brier_relative_reduction_percent": -0.5682117253455973
+    }
+  ],
+  "lowest_error_method_by_metric": {
+    "brier": "zona_hora",
+    "mae": "zero",
+    "rmse": "zona_hora"
+  },
+  "selected_candidate_beats_all_baselines_on_brier": false,
+  "selected_candidate_rest_policy": [
+    {
+      "evaluated_on": "development",
+      "mean_rest_zone_pwm": 18.793659979423868,
+      "mean_level_fractions": {
+        "low": 0.16431970164609053,
+        "standard": 0.8138374485596708,
+        "high": 0.021842849794238683
+      }
+    },
+    {
+      "evaluated_on": "persistent_activity",
+      "mean_rest_zone_pwm": 18.856802983539094,
+      "mean_level_fractions": {
+        "low": 0.16308513374485598,
+        "standard": 0.8125321502057613,
+        "high": 0.02438271604938272
+      }
+    }
+  ],
+  "observations": [
+    "A ampliação de 21 para 550 dias reduziu o Brier médio dos dois candidatos em menos de 0,2%; não melhorou todas as métricas.",
+    "O candidato persistente teve menor Brier agregado entre os candidatos de 550 dias, mas não venceu em todas as sementes nem em ambos os cenários separadamente.",
+    "A média por zona e horário apresentou menor Brier e RMSE agregados com 550 dias; prever zero apresentou menor MAE.",
+    "A indicação é restrita aos candidatos Poisson do protocolo e não significa que esse candidato superou todas as referências.",
+    "A regressão usa hora, fim de semana e log1p da contagem dos 30 minutos anteriores; zone_id identifica os exemplos mas não é uma variável da regressão.",
+    "A referência zona_hora estima a probabilidade pela frequência empírica de janelas ativas; a regressão calcula 1 - exp(-média prevista). O efeito dessa diferença não foi isolado."
+  ],
+  "hypotheses_not_isolated": [
+    "O agrupamento por zona permite à referência representar as taxas básicas diferentes configuradas no gerador; essa diferença pode explicar parte da vantagem observada.",
+    "A predominância de janelas sem movimento ajuda a explicar o baixo MAE da previsão zero; isso não garante boa previsão probabilística de movimento."
+  ],
+  "limits": {
+    "statistical_significance_established": false,
+    "real_world_validation_performed": false,
+    "energy_savings_established": false,
+    "causal_feature_contribution_established": false
+  },
+  "next_steps": [
+    "Revisar e congelar a escolha sem consultar os alvos do teste final.",
+    "Reajustar o modelo escolhido nos 640 dias de treino e validação, mantendo o teste final reservado.",
+    "Avaliar os pesos congelados nos 90 dias finais; alterações motivadas por esses resultados exigem nova avaliação independente."
+  ],
+  "model_training_performed": false,
+  "model_or_policy_changed": false,
+  "selection_formally_frozen_by_this_step": false,
+  "final_test_used": false,
+  "mean_validation_inactive_window_fraction": 0.8722575874485596
+}
