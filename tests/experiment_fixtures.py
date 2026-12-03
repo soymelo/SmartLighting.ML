@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 @contextmanager
-def small_experiment(*, candidate_scenarios=None):
+def small_experiment(*, candidate_scenarios=None, generate_data=True):
     with tempfile.TemporaryDirectory(dir=ROOT) as directory:
         root = Path(directory)
         config = json.loads((ROOT / "config/experiment_730_days.json").read_text(encoding="utf-8"))
@@ -34,12 +34,13 @@ def small_experiment(*, candidate_scenarios=None):
         path.write_text(json.dumps(config), encoding="utf-8")
         experiment = load_experiment(path)
         processed = root / "processed"
-        for scenario_id, scenario in experiment.scenarios.items():
-            for seed in config["generation"]["seeds"]:
-                generated = root / "generated" / scenario_id / f"seed_{seed}"
-                output = processed / scenario_id / f"seed_{seed}"
-                generate_dataset(scenario, date(2025, 1, 1), 4, seed, generated)
-                prepare_dataset(scenario, generated, output)
+        if generate_data:
+            for scenario_id, scenario in experiment.scenarios.items():
+                for seed in config["generation"]["seeds"]:
+                    generated = root / "generated" / scenario_id / f"seed_{seed}"
+                    output = processed / scenario_id / f"seed_{seed}"
+                    generate_dataset(scenario, date(2025, 1, 1), 4, seed, generated)
+                    prepare_dataset(scenario, generated, output)
         yield root, experiment, processed
 
 

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "experiment_id": "synthetic_730_days_v1",
+  "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+  "scenario_id": "development",
+  "seed": 42,
+  "days": 730,
+  "measured_at_utc": "2026-12-03T19:54:52.594319+00:00",
+  "python_version": "3.13.14",
+  "measurement_method": "Windows GetProcessMemoryInfo do processo Python que executou geração, preparação e verificação; pico desde o início do processo.",
+  "scope": "Uma execução local; não é benchmark de treinamento ou inferência.",
+  "wall_seconds": 9.671032099999138,
+  "pipeline_elapsed_seconds": 9.561433999988367,
+  "peak_working_set_bytes": 268451840,
+  "peak_pagefile_usage_bytes": 261120000,
+  "total_dataset_bytes": 42836697,
+  "files": [
+    {
+      "path": "data/generated/synthetic_730_days_v1/development/seed_42/sensor_events.csv",
+      "bytes": 4748554,
+      "sha256": "9c8a56832f30676f85456aeda1172450e8b4768328da7691ef4829fb2988b5a4"
+    },
+    {
+      "path": "data/generated/synthetic_730_days_v1/development/seed_42/metadata.json",
+      "bytes": 291,
+      "sha256": "38e389f9a0d68f685f8f7fb9112948a44a1a55cbaff31979eca8b7d17980464d"
+    },
+    {
+      "path": "data/processed/synthetic_730_days_v1/development/seed_42/windows.csv",
+      "bytes": 16819255,
+      "sha256": "045f584933594ca1ad70635b883f6b47ddfc7fc2a10843a64a7d8e03eb1ccb00"
+    },
+    {
+      "path": "data/processed/synthetic_730_days_v1/development/seed_42/examples.csv",
+      "bytes": 21268216,
+      "sha256": "c9fb69e6bf75e013ff275a10bddd2f6e145bfbbcd3a169e86246b9fb7837b449"
+    },
+    {
+      "path": "data/processed/synthetic_730_days_v1/development/seed_42/metadata.json",
+      "bytes": 381,
+      "sha256": "86116dc55a17f7d927c2eec7d24e2a61536d5232f6debdee405522539d26469a"
+    }
+  ]
+}

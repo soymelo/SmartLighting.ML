@@ -11,6 +11,8 @@ dependencies = ["scikit-learn==1.9.1"]
 
 [project.scripts]
 smartlighting-generate = "smartlighting_ml.generate:main"
+smartlighting-generate-experiment = "smartlighting_ml.generate_experiment:main"
+smartlighting-characterize = "smartlighting_ml.characterize:main"
 smartlighting-prepare = "smartlighting_ml.prepare:main"
 smartlighting-evaluate = "smartlighting_ml.evaluate:main"
 smartlighting-train = "smartlighting_ml.train:main"

@@ -1,0 +1,244 @@
+"""Caracteriza treino e validação sem ajustar modelos ou analisar alvos do teste."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import platform
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime, time, timedelta, timezone
+from pathlib import Path
+from statistics import fmean, stdev
+
+from smartlighting_ml.experiment import Experiment, dataset_context, load_experiment, validate_dataset
+from smartlighting_ml.generate_experiment import plan_generation
+from smartlighting_ml.prepare import EXAMPLE_COLUMNS
+
+
+@dataclass
+class CountSummary:
+    """Acumuladores pequenos: não retêm as linhas do CSV em memória."""
+
+    windows: int = 0
+    activations: int = 0
+    squares: int = 0
+    previous_sum: int = 0
+    previous_squares: int = 0
+    products: int = 0
+    histogram: Counter = field(default_factory=Counter)
+
+    def add(self, target: int, previous_15m: int) -> None:
+        self.windows += 1
+        self.activations += target
+        self.squares += target * target
+        self.previous_sum += previous_15m
+        self.previous_squares += previous_15m * previous_15m
+        self.products += target * previous_15m
+        self.histogram[target] += 1
+
+    def summary(self) -> dict:
+        n = self.windows
+        mean = self.activations / n if n else None
+        variance = max(0.0, self.squares / n - mean * mean) if n else None
+        covariance = n * self.products - self.activations * self.previous_sum
+        denominator = (n * self.squares - self.activations ** 2) * (n * self.previous_squares - self.previous_sum ** 2)
+        quantiles = {}
+        for probability, label in ((0.5, "p50"), (0.9, "p90"), (0.95, "p95"), (0.99, "p99")):
+            rank, cumulative = math.ceil(probability * n), 0
+            quantiles[label] = None
+            for value, count in sorted(self.histogram.items()):
+                cumulative += count
+                if cumulative >= rank:
+                    quantiles[label] = value
+                    break
+        return {
+            "window_count": n, "activation_count": self.activations,
+            "zero_window_count": self.histogram[0],
+            "zero_window_rate": self.histogram[0] / n if n else None,
+            "active_window_rate": (n - self.histogram[0]) / n if n else None,
+            "mean_count": mean, "population_variance": variance,
+            "variance_to_mean": variance / mean if mean else None,
+            "lag_15m_correlation": covariance / math.sqrt(denominator) if denominator > 0 else None,
+            "max_count": max(self.histogram) if n else None, **quantiles,
+        }
+
+
+def _sha256(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def characterize_dataset(input_dir: Path, experiment: Experiment) -> tuple[dict, dict[str, list[dict]]]:
+    """Lê sequencialmente; ignora os alvos do teste antes de convertê-los em números."""
+    metadata = json.loads((input_dir / "metadata.json").read_text(encoding="utf-8"))
+    validate_dataset(metadata, experiment)
+    scenario_id = metadata["scenario_id"]
+    zones = sorted({sensor["zone_id"] for sensor in experiment.scenarios[scenario_id]["sensors"]})
+    local_tz = timezone(timedelta(hours=metadata["utc_offset_hours"]))
+    start = datetime.combine(date.fromisoformat(metadata["start_local"]), time.min, local_tz)
+    validation_start = start + timedelta(days=experiment.training_days)
+    test_start = start + timedelta(days=experiment.final_refit_days)
+    end = start + timedelta(days=metadata["days"])
+    dimensions = {"hour": list(range(24)), "weekday": list(range(7)), "zone": zones,
+                  "day_type": ["weekday", "weekend"], "previous_30m": ["0", "1", "2", "3+"]}
+    totals = {partition: CountSummary() for partition in ("training", "validation")}
+    groups = {partition: {name: {value: CountSummary() for value in values}
+                          for name, values in dimensions.items()} for partition in totals}
+    excluded, count = 0, 0
+    with (input_dir / "examples.csv").open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames is None or set(reader.fieldnames) != set(EXAMPLE_COLUMNS):
+            raise ValueError("Colunas dos exemplos incompatíveis.")
+        for row in reader:
+            count += 1
+            timestamp = datetime.fromisoformat(row["prediction_at_utc"])
+            if (timestamp.utcoffset() is None or not start <= timestamp < end
+                    or row["scenario_id"] != scenario_id or row["zone_id"] not in zones):
+                raise ValueError("Exemplo fora do período ou do cenário informado.")
+            if timestamp >= test_start:
+                excluded += 1
+                continue
+            partition = "training" if timestamp < validation_start else "validation"
+            local = timestamp.astimezone(local_tz)
+            previous_15, previous_30, previous_60, target = (
+                int(row[field]) for field in ("previous_15m_count", "previous_30m_count", "previous_60m_count", "next_15m_count")
+            )
+            if (not 0 <= previous_15 <= previous_30 <= previous_60 or target < 0
+                    or int(row["local_hour"]) != local.hour or int(row["local_weekday"]) != local.weekday()):
+                raise ValueError("Hora local ou contagens inválidas nos exemplos analisados.")
+            totals[partition].add(target, previous_15)
+            values = {"hour": local.hour, "weekday": local.weekday(), "zone": row["zone_id"],
+                      "day_type": "weekend" if local.weekday() >= 5 else "weekday",
+                      "previous_30m": str(previous_30) if previous_30 < 3 else "3+"}
+            for dimension, value in values.items():
+                groups[partition][dimension][value].add(target, previous_15)
+    expected = {"training": (experiment.training_days * 96 - 4) * len(zones),
+                "validation": experiment.validation_days * 96 * len(zones)}
+    if (count != metadata["example_count"] or any(totals[name].windows != size for name, size in expected.items())
+            or excluded != experiment.config["temporal_split"]["final_test_days"] * 96 * len(zones)):
+        raise ValueError("A cobertura dos exemplos não corresponde às partições configuradas.")
+    identity = {"scenario_id": scenario_id, "seed": metadata["seed"]}
+    tables = {name: [] for name in ("partition_summary", *dimensions, "count_distribution")}
+    partitions = {}
+    for partition, total in totals.items():
+        summary = total.summary()
+        partitions[partition] = summary
+        tables["partition_summary"].append(identity | {"partition": partition} | summary)
+        for dimension, values in groups[partition].items():
+            for value, accumulator in values.items():
+                tables[dimension].append(identity | {"partition": partition, dimension: value} | accumulator.summary())
+        for value in range(summary["max_count"] + 1):
+            frequency = total.histogram[value]
+            tables["count_distribution"].append(identity | {
+                "partition": partition, "activation_count_in_window": value,
+                "window_count": frequency, "window_share": frequency / total.windows,
+            })
+    run = dataset_context(input_dir, metadata, experiment) | {
+        "partitions": partitions, "excluded_test_examples": excluded,
+        "analyzed_start_local": start.date().isoformat(),
+        "validation_start_local": validation_start.date().isoformat(),
+        "analyzed_end_local_exclusive": test_start.date().isoformat(),
+    }
+    return run, tables
+
+
+def _seed_summary(runs: list[dict]) -> list[dict]:
+    rows = []
+    for scenario in sorted({run["scenario_id"] for run in runs}):
+        scenario_runs = [run for run in runs if run["scenario_id"] == scenario]
+        for partition in ("training", "validation"):
+            for metric in ("mean_count", "zero_window_rate", "active_window_rate", "population_variance", "lag_15m_correlation"):
+                values = [run["partitions"][partition][metric] for run in scenario_runs
+                          if run["partitions"][partition][metric] is not None]
+                rows.append({"scenario_id": scenario, "partition": partition, "metric": metric,
+                             "seed_count": len(values), "mean": fmean(values) if values else None,
+                             "sample_std": stdev(values) if len(values) > 1 else None,
+                             "min": min(values) if values else None, "max": max(values) if values else None})
+    return rows
+
+
+def characterize_experiment(experiment: Experiment, *, output_dir: Path | None = None) -> dict:
+    """Exige as seis bases verificadas e publica tabelas pequenas reproduzíveis."""
+    plan = plan_generation(experiment)
+    output_dir = output_dir or experiment.resolve_path(f"experiments/{experiment.config['output_namespace']}/characterization")
+    if output_dir.exists() and (not output_dir.is_dir() or any(output_dir.iterdir())):
+        raise ValueError("O diretório de caracterização deve estar vazio para preservar os resultados.")
+    report_path = experiment.resolve_path(plan["report_path"])
+    generation_source = report_path.read_bytes()
+    generation = json.loads(generation_source)
+    expected = {(job["scenario_id"], job["seed"]) for job in plan["jobs"]}
+    completed = [(run["scenario_id"], run["seed"]) for run in generation["runs"]]
+    if (generation.get("status") != "complete" or generation.get("experiment_config_sha256") != experiment.config_sha256
+            or len(completed) != len(expected) or set(completed) != expected):
+        raise ValueError("A caracterização exige todas as bases concluídas na mesma configuração.")
+    jobs = {(job["scenario_id"], job["seed"]): job for job in plan["jobs"]}
+    for run in generation["runs"]:
+        job = jobs[(run["scenario_id"], run["seed"])]
+        generated, processed = job["generated_dir"], job["processed_dir"]
+        expected_files = {f"{generated}/sensor_events.csv", f"{generated}/metadata.json", f"{processed}/windows.csv",
+                          f"{processed}/examples.csv", f"{processed}/metadata.json"}
+        if run.get("status") != "complete" or set(run.get("files_sha256", {})) != expected_files:
+            raise ValueError("Base de geração incompleta ou sem os cinco arquivos identificados.")
+        for relative_path, expected_hash in run["files_sha256"].items():
+            if _sha256(experiment.resolve_path(relative_path)) != expected_hash:
+                raise ValueError(f"Arquivo alterado após a geração: {relative_path}.")
+    runs, tables = [], {}
+    for job in plan["jobs"]:
+        run, run_tables = characterize_dataset(experiment.resolve_path(job["processed_dir"]), experiment)
+        if run["scenario_id"] != job["scenario_id"] or run["seed"] != job["seed"]:
+            raise ValueError("A identificação da base diverge da execução registrada.")
+        runs.append(run)
+        for name, rows in run_tables.items():
+            tables.setdefault(name, []).extend(rows)
+    tables["seed_summary"] = _seed_summary(runs)
+    report = {
+        "schema_version": 1, "experiment_id": experiment.config["experiment_id"],
+        "experiment_config_sha256": experiment.config_sha256, "source": "synthetic",
+        "generation_report_sha256": hashlib.sha256(generation_source).hexdigest(),
+        "analysis_code_sha256": _sha256(Path(__file__)), "python_version": platform.python_version(),
+        "created_at_utc": datetime.now(UTC).isoformat(),
+        "analysis_partitions": ["training", "validation"], "final_test_analyzed": False,
+        "quantile_method": "nearest_rank", "variance_method": "population",
+        "runs": runs, "seed_summary": tables["seed_summary"],
+        "notes": [
+            "Contagens e proporções referem-se às janelas-alvo dos exemplos; a hora inicial de histórico foi excluída.",
+            "Perfis horários e semanais devem ser comparados por média ou proporção, considerando o número de janelas.",
+            "Associação com atividade recente e correlação de 15 minutos são descritivas; horário e mistura de zonas podem confundir a relação.",
+            "Dispersão marginal combina horários e intensidades distintos; não testa isoladamente a hipótese condicional de Poisson.",
+            "As três sementes são repetições do gerador, não três populações reais. Não foi feito teste de significância.",
+            "Os alvos do período final não foram convertidos nem usados nos acumuladores desta análise.",
+        ],
+    }
+    output_dir.mkdir(parents=True, exist_ok=True)
+    table_hashes = {}
+    profile_names = {"hour": "hourly_profile", "weekday": "weekday_profile", "zone": "zone_profile",
+                     "day_type": "day_type_profile", "previous_30m": "recent_activity_profile"}
+    for name, rows in tables.items():
+        path = output_dir / f"{profile_names.get(name, name)}.csv"
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        table_hashes[path.name] = _sha256(path)
+    report["tables_sha256"] = table_hashes
+    (output_dir / "dataset_characterization.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n",
+    )
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--experiment", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+    report = characterize_experiment(load_experiment(args.experiment), output_dir=args.output_dir)
+    print(f"Caracterização concluída: {len(report['runs'])} bases; treino e validação; teste final excluído.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "experiment_id": "synthetic_730_days_v1",
+  "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+  "source": "synthetic",
+  "created_at_utc": "2026-12-03T19:54:43.020949+00:00",
+  "code": {
+    "git_head": "63447f8fb094aefce99814b850cce7ba07bbdaaa",
+    "working_tree_dirty": true,
+    "python_version": "3.13.14",
+    "files_sha256": {
+      "generate.py": "039f8c18f49159ebe0b5d4b31ddb0a731693a5de6283f00144b6a681cddf87cb",
+      "prepare.py": "2abf751ddf4172c6eb2ff0faefaa53b6486d43884befc8a13058d954e7e8d650",
+      "experiment.py": "7bbb45e2d69846e68e40963ad5ca847caa03bc2408c7ea115c4eaa967293adfb",
+      "generate_experiment.py": "441eea4078082b2f818053a34284eb9728cd52d6bffca32942687b3bc9d5bf4a"
+    }
+  },
+  "runs": [
+    {
+      "scenario_id": "development",
+      "seed": 42,
+      "generated_dir": "data/generated/synthetic_730_days_v1/development/seed_42",
+      "processed_dir": "data/processed/synthetic_730_days_v1/development/seed_42",
+      "status": "complete",
+      "stage": "complete",
+      "experiment_id": "synthetic_730_days_v1",
+      "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+      "scenario_sha256": "09dd680f022bec2e056a61efe8af6b75c09fee25b67aba05160d3d6ee5a10b5b",
+      "start_local": "2025-01-01",
+      "days": 730,
+      "initial_training_days": 550,
+      "validation_days": 90,
+      "final_refit_days": 640,
+      "final_test_days": 90,
+      "input_metadata_sha256": "86116dc55a17f7d927c2eec7d24e2a61536d5232f6debdee405522539d26469a",
+      "input_examples_sha256": "c9fb69e6bf75e013ff275a10bddd2f6e145bfbbcd3a169e86246b9fb7837b449",
+      "window_count": 420480,
+      "zero_window_count": 370258,
+      "example_count": 420456,
+      "event_count": 55215,
+      "partition_examples": {
+        "training": 316776,
+        "validation": 51840,
+        "final_test": 51840
+      },
+      "files_sha256": {
+        "data/generated/synthetic_730_days_v1/development/seed_42/sensor_events.csv": "9c8a56832f30676f85456aeda1172450e8b4768328da7691ef4829fb2988b5a4",
+        "data/generated/synthetic_730_days_v1/development/seed_42/metadata.json": "38e389f9a0d68f685f8f7fb9112948a44a1a55cbaff31979eca8b7d17980464d",
+        "data/processed/synthetic_730_days_v1/development/seed_42/windows.csv": "045f584933594ca1ad70635b883f6b47ddfc7fc2a10843a64a7d8e03eb1ccb00",
+        "data/processed/synthetic_730_days_v1/development/seed_42/examples.csv": "c9fb69e6bf75e013ff275a10bddd2f6e145bfbbcd3a169e86246b9fb7837b449",
+        "data/processed/synthetic_730_days_v1/development/seed_42/metadata.json": "86116dc55a17f7d927c2eec7d24e2a61536d5232f6debdee405522539d26469a"
+      },
+      "elapsed_seconds": 9.561433999988367
+    },
+    {
+      "scenario_id": "development",
+      "seed": 43,
+      "generated_dir": "data/generated/synthetic_730_days_v1/development/seed_43",
+      "processed_dir": "data/processed/synthetic_730_days_v1/development/seed_43",
+      "status": "complete",
+      "stage": "complete",
+      "experiment_id": "synthetic_730_days_v1",
+      "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+      "scenario_sha256": "09dd680f022bec2e056a61efe8af6b75c09fee25b67aba05160d3d6ee5a10b5b",
+      "start_local": "2025-01-01",
+      "days": 730,
+      "initial_training_days": 550,
+      "validation_days": 90,
+      "final_refit_days": 640,
+      "final_test_days": 90,
+      "input_metadata_sha256": "c5bd192ec37e6265326c8c3d624ab9692d295156048876f63e2d18a5f39205db",
+      "input_examples_sha256": "4a6033618a7827b60f7f3652988163e477a022a9ea739dc3f2a1d43156246b6a",
+      "window_count": 420480,
+      "zero_window_count": 370064,
+      "example_count": 420456,
+      "event_count": 55275,
+      "partition_examples": {
+        "training": 316776,
+        "validation": 51840,
+        "final_test": 51840
+      },
+      "files_sha256": {
+        "data/generated/synthetic_730_days_v1/development/seed_43/sensor_events.csv": "f67d6fefc7867a8c0ece9ade9fbed98361f9374d2229021b9fae0120b25a3a92",
+        "data/generated/synthetic_730_days_v1/development/seed_43/metadata.json": "d6fa5a670a90ecb4aafedc4c49bea0103e9d7d98ce91251ebd7431cca28e8c96",
+        "data/processed/synthetic_730_days_v1/development/seed_43/windows.csv": "d4dc4696dd3908d4a8adbceb740a0d12fd0970152d9a866cc2a6577a4cdb4a19",
+        "data/processed/synthetic_730_days_v1/development/seed_43/examples.csv": "4a6033618a7827b60f7f3652988163e477a022a9ea739dc3f2a1d43156246b6a",
+        "data/processed/synthetic_730_days_v1/development/seed_43/metadata.json": "c5bd192ec37e6265326c8c3d624ab9692d295156048876f63e2d18a5f39205db"
+      },
+      "elapsed_seconds": 9.194785300001968
+    },
+    {
+      "scenario_id": "development",
+      "seed": 44,
+      "generated_dir": "data/generated/synthetic_730_days_v1/development/seed_44",
+      "processed_dir": "data/processed/synthetic_730_days_v1/development/seed_44",
+      "status": "complete",
+      "stage": "complete",
+      "experiment_id": "synthetic_730_days_v1",
+      "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+      "scenario_sha256": "09dd680f022bec2e056a61efe8af6b75c09fee25b67aba05160d3d6ee5a10b5b",
+      "start_local": "2025-01-01",
+      "days": 730,
+      "initial_training_days": 550,
+      "validation_days": 90,
+      "final_refit_days": 640,
+      "final_test_days": 90,
+      "input_metadata_sha256": "88cca140230cc964c88cdf66d4b8e5644248fc91e966045123bc2ae98e4eaaf7",
+      "input_examples_sha256": "58916d53e516ca9b34638671e6268875115de3478cf2cf040a7efc7b4f5546c7",
+      "window_count": 420480,
+      "zero_window_count": 369080,
+      "example_count": 420456,
+      "event_count": 56500,
+      "partition_examples": {
+        "training": 316776,
+        "validation": 51840,
+        "final_test": 51840
+      },
+      "files_sha256": {
+        "data/generated/synthetic_730_days_v1/development/seed_44/sensor_events.csv": "75543ad54e438143ea0d2154ad364b474356a60beac9c18f64e5fcb4c62b1d7f",
+        "data/generated/synthetic_730_days_v1/development/seed_44/metadata.json": "28d0e82ad8f17524100bff509bedc752e0b373dc3420f3f118f4026d77815b7a",
+        "data/processed/synthetic_730_days_v1/development/seed_44/windows.csv": "27dfa83b12f9d762a90bf1785c1d593ab3eed4836402df6fc6fcee684e420189",
+        "data/processed/synthetic_730_days_v1/development/seed_44/examples.csv": "58916d53e516ca9b34638671e6268875115de3478cf2cf040a7efc7b4f5546c7",
+        "data/processed/synthetic_730_days_v1/development/seed_44/metadata.json": "88cca140230cc964c88cdf66d4b8e5644248fc91e966045123bc2ae98e4eaaf7"
+      },
+      "elapsed_seconds": 8.791757200000575
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 42,
+      "generated_dir": "data/generated/synthetic_730_days_v1/persistent_activity/seed_42",
+      "processed_dir": "data/processed/synthetic_730_days_v1/persistent_activity/seed_42",
+      "status": "complete",
+      "stage": "complete",
+      "experiment_id": "synthetic_730_days_v1",
+      "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+      "scenario_sha256": "ed0ea9432281120a4b27df5506f90e4b3eac8c2f825eaa587f78a501a16fa047",
+      "start_local": "2025-01-01",
+      "days": 730,
+      "initial_training_days": 550,
+      "validation_days": 90,
+      "final_refit_days": 640,
+      "final_test_days": 90,
+      "input_metadata_sha256": "fce7ce202b2264a116b68ed25806b88ef389690a951b08d3334b85cd7b298c05",
+      "input_examples_sha256": "8e8ac846bcd73cff1b3fafe5ed20ec8338f90ceb7b21062c4e56ab970dbe57b5",
+      "window_count": 420480,
+      "zero_window_count": 364172,
+      "example_count": 420456,
+      "event_count": 63677,
+      "partition_examples": {
+        "training": 316776,
+        "validation": 51840,
+        "final_test": 51840
+      },
+      "files_sha256": {
+        "data/generated/synthetic_730_days_v1/persistent_activity/seed_42/sensor_events.csv": "45b8da266ff554fe4b8f1ae987c7a73ce61e3ffee6a162a265d11ee4635bacfa",
+        "data/generated/synthetic_730_days_v1/persistent_activity/seed_42/metadata.json": "8cc53a1c543d39dfbfda345ae0d7357b1e779fa55608e161382a9070f96e50a6",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_42/windows.csv": "62d412caca23c17353d92ce14084bf12dad9520561f1f9035a7f8edb7a01bc39",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_42/examples.csv": "8e8ac846bcd73cff1b3fafe5ed20ec8338f90ceb7b21062c4e56ab970dbe57b5",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_42/metadata.json": "fce7ce202b2264a116b68ed25806b88ef389690a951b08d3334b85cd7b298c05"
+      },
+      "elapsed_seconds": 10.12207810000109
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 43,
+      "generated_dir": "data/generated/synthetic_730_days_v1/persistent_activity/seed_43",
+      "processed_dir": "data/processed/synthetic_730_days_v1/persistent_activity/seed_43",
+      "status": "complete",
+      "stage": "complete",
+      "experiment_id": "synthetic_730_days_v1",
+      "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+      "scenario_sha256": "ed0ea9432281120a4b27df5506f90e4b3eac8c2f825eaa587f78a501a16fa047",
+      "start_local": "2025-01-01",
+      "days": 730,
+      "initial_training_days": 550,
+      "validation_days": 90,
+      "final_refit_days": 640,
+      "final_test_days": 90,
+      "input_metadata_sha256": "7895ab4b6f9c8f7a6eba5d59b17ad96704211edc28b05ecd4dc17d8c6ae6af9c",
+      "input_examples_sha256": "bcf6bc3343cb1aa37f45e7dac20a8656c7efa099371a145b70813a0f910999f8",
+      "window_count": 420480,
+      "zero_window_count": 363988,
+      "example_count": 420456,
+      "event_count": 63875,
+      "partition_examples": {
+        "training": 316776,
+        "validation": 51840,
+        "final_test": 51840
+      },
+      "files_sha256": {
+        "data/generated/synthetic_730_days_v1/persistent_activity/seed_43/sensor_events.csv": "25f1bf773e78a9d0f483cfb60f207041254aede3d7c5312592a647a4ca6d2cba",
+        "data/generated/synthetic_730_days_v1/persistent_activity/seed_43/metadata.json": "9823476fdc0dde0175a65ecbc1acb339b46e72e990d792250fabe5bccb778928",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_43/windows.csv": "ba6a2e7c5acb6953b0e7057d544795e39f37c0bc7315acc9fc825e955045c7a3",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_43/examples.csv": "bcf6bc3343cb1aa37f45e7dac20a8656c7efa099371a145b70813a0f910999f8",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_43/metadata.json": "7895ab4b6f9c8f7a6eba5d59b17ad96704211edc28b05ecd4dc17d8c6ae6af9c"
+      },
+      "elapsed_seconds": 10.345976399999927
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 44,
+      "generated_dir": "data/generated/synthetic_730_days_v1/persistent_activity/seed_44",
+      "processed_dir": "data/processed/synthetic_730_days_v1/persistent_activity/seed_44",
+      "status": "complete",
+      "stage": "complete",
+      "experiment_id": "synthetic_730_days_v1",
+      "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+      "scenario_sha256": "ed0ea9432281120a4b27df5506f90e4b3eac8c2f825eaa587f78a501a16fa047",
+      "start_local": "2025-01-01",
+      "days": 730,
+      "initial_training_days": 550,
+      "validation_days": 90,
+      "final_refit_days": 640,
+      "final_test_days": 90,
+      "input_metadata_sha256": "21fb5fee179f5892f3c5af72696259d91ba94a65f2e4baac94f10fe887165aa4",
+      "input_examples_sha256": "c9ea4b67fe13ce0a09540263f28fd59aec209716ad9491d176c9cf4f9a69c388",
+      "window_count": 420480,
+      "zero_window_count": 363518,
+      "example_count": 420456,
+      "event_count": 64515,
+      "partition_examples": {
+        "training": 316776,
+        "validation": 51840,
+        "final_test": 51840
+      },
+      "files_sha256": {
+        "data/generated/synthetic_730_days_v1/persistent_activity/seed_44/sensor_events.csv": "14e3447ceef3d6107eaa5670057eb9c8606e36979e001fdf7fc9d14d3bd062fc",
+        "data/generated/synthetic_730_days_v1/persistent_activity/seed_44/metadata.json": "4570acff91cd6baca37a1c2d45c63e1deb7785f854431cb63df1446ffc3a2bfa",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_44/windows.csv": "fe902d24c9eb95d9dd0355ebfd9cd377e3cfee6202c177ca7897d575f9411154",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_44/examples.csv": "c9ea4b67fe13ce0a09540263f28fd59aec209716ad9491d176c9cf4f9a69c388",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_44/metadata.json": "21fb5fee179f5892f3c5af72696259d91ba94a65f2e4baac94f10fe887165aa4"
+      },
+      "elapsed_seconds": 10.466236699998262
+    }
+  ],
+  "requested_jobs": [
+    {
+      "scenario_id": "development",
+      "seed": 42,
+      "generated_dir": "data/generated/synthetic_730_days_v1/development/seed_42",
+      "processed_dir": "data/processed/synthetic_730_days_v1/development/seed_42"
+    },
+    {
+      "scenario_id": "development",
+      "seed": 43,
+      "generated_dir": "data/generated/synthetic_730_days_v1/development/seed_43",
+      "processed_dir": "data/processed/synthetic_730_days_v1/development/seed_43"
+    },
+    {
+      "scenario_id": "development",
+      "seed": 44,
+      "generated_dir": "data/generated/synthetic_730_days_v1/development/seed_44",
+      "processed_dir": "data/processed/synthetic_730_days_v1/development/seed_44"
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 42,
+      "generated_dir": "data/generated/synthetic_730_days_v1/persistent_activity/seed_42",
+      "processed_dir": "data/processed/synthetic_730_days_v1/persistent_activity/seed_42"
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 43,
+      "generated_dir": "data/generated/synthetic_730_days_v1/persistent_activity/seed_43",
+      "processed_dir": "data/processed/synthetic_730_days_v1/persistent_activity/seed_43"
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 44,
+      "generated_dir": "data/generated/synthetic_730_days_v1/persistent_activity/seed_44",
+      "processed_dir": "data/processed/synthetic_730_days_v1/persistent_activity/seed_44"
+    }
+  ],
+  "expected_run_count": 6,
+  "status": "complete",
+  "reused_runs": [
+    {
+      "scenario_id": "development",
+      "seed": 42
+    }
+  ],
+  "updated_at_utc": "2026-12-03T20:02:32.215426+00:00"
+}

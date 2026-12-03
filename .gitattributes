@@ -1,0 +1,9 @@
+# Preserva os bytes dos arquivos identificados por SHA-256 nos experimentos.
+/config/*.json -text
+/scenarios/*.json -text
+/experiments/** -text
+/src/smartlighting_ml/generate.py -text
+/src/smartlighting_ml/prepare.py -text
+/src/smartlighting_ml/experiment.py -text
+/src/smartlighting_ml/generate_experiment.py -text
+/src/smartlighting_ml/characterize.py -text
