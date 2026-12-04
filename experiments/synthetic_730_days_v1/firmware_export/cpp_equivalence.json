@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "stage": "7.2",
+  "status": "passed",
+  "created_at_utc": "2026-12-04T04:06:59.838797+00:00",
+  "experiment_id": "synthetic_730_days_v1",
+  "deployment_seed": 42,
+  "training_days": 640,
+  "history_minutes": [
+    30
+  ],
+  "environment": {
+    "execution": "Ubuntu/WSL",
+    "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "python_version": "3.14.4",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "source_export_execution_sha256": "765bc6b932c8fa19f57e5105f44c3029f17c122bfbea54abaca53b33f5ae6ba9",
+  "artifacts_sha256": {
+    "model.json": "83382739abdce5b5a4c58aad6c57338f769ed410bf9e0d821f4e4cfd0529cf4c",
+    "reference.json": "cd23dc6a38180f066c03f6c3307ba7e624ef0d2de939f6dd99cc87aee85a8980",
+    "ActivityModelWeights.h": "46f78a6aa2b2ae01cbb5a0b7d0315eb364f49a4b213ace81a3b26d34d1c67291"
+  },
+  "verifier_path": "src/smartlighting_ml/verify_cpp_predictor.py",
+  "verifier_sha256": "b14128511086d5a90839011ee72796d3af309fd1b14677dd2ad418725fb6acd5",
+  "source_files": [
+    {
+      "project": "SmartLighting.Firmware",
+      "path": "src/Control/ActivityPredictor.cpp",
+      "copy_path": "build/synthetic_730_days_v1/cpp_equivalence/src/Control/ActivityPredictor.cpp",
+      "sha256": "683e78832413d7d2dcd0e387e34c604f06bef7d9f8fbe4abecdf60aacec517e2"
+    },
+    {
+      "project": "SmartLighting.Firmware",
+      "path": "src/Control/ActivityPredictor.h",
+      "copy_path": "build/synthetic_730_days_v1/cpp_equivalence/src/Control/ActivityPredictor.h",
+      "sha256": "8aa7e3866ca857af19d402f493f529bff4acb7d63f2627181ced1543fbc27949"
+    },
+    {
+      "project": "SmartLighting.Firmware",
+      "path": "test/activity_predictor_cli.cpp",
+      "copy_path": "build/synthetic_730_days_v1/cpp_equivalence/test/activity_predictor_cli.cpp",
+      "sha256": "0cdaee0a89092d48e72f1faa3ca8f3b0a6c05ee89223f94273756b7c128264b9"
+    },
+    {
+      "project": "SmartLighting.ML",
+      "path": "experiments/synthetic_730_days_v1/firmware_export/ActivityModelWeights.h",
+      "copy_path": "build/synthetic_730_days_v1/cpp_equivalence/src/Control/ActivityModelWeights.h",
+      "sha256": "46f78a6aa2b2ae01cbb5a0b7d0315eb364f49a4b213ace81a3b26d34d1c67291"
+    }
+  ],
+  "active_files_preserved": [
+    {
+      "project": "SmartLighting.ML",
+      "path": "config/firmware_model.json",
+      "sha256": "d2530619ae5cc341e70ba0bb03e089c0b8dad5bff03040d9fa05f9a30e9a679d"
+    },
+    {
+      "project": "SmartLighting.ML",
+      "path": "config/firmware_reference.json",
+      "sha256": "c332c889345a402e4dac4cee3d153009b9905c0faa777aa25089fc1216daf8e8"
+    },
+    {
+      "project": "SmartLighting.Firmware",
+      "path": "src/Control/ActivityModelWeights.h",
+      "sha256": "8a0984d496a737a8c9b8ac008ba28e95e32145fa1d34e15be85569c4d8b283dc"
+    }
+  ],
+  "native_program": {
+    "path": "build/synthetic_730_days_v1/cpp_equivalence/activity_predictor_native",
+    "sha256": "776e4d3b22e93bdd089ca09819abb49f2f3ff8439a8c9e29babfd887d4c21a4a",
+    "versioned": false
+  },
+  "compiler_flags": [
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "compile_command": [
+    "g++",
+    "-std=c++17",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "build/synthetic_730_days_v1/cpp_equivalence/src/Control/ActivityPredictor.cpp",
+    "build/synthetic_730_days_v1/cpp_equivalence/test/activity_predictor_cli.cpp",
+    "-o",
+    "build/synthetic_730_days_v1/cpp_equivalence/activity_predictor_native"
+  ],
+  "reproduce_verification_command": [
+    "python3",
+    "src/smartlighting_ml/verify_cpp_predictor.py",
+    "--reference",
+    "experiments/synthetic_730_days_v1/firmware_export/reference.json",
+    "--program",
+    "/mnt/c/Desenvolvedor/TCCIluminacaoInteligente/SmartLighting.ML/build/synthetic_730_days_v1/cpp_equivalence/activity_predictor_native"
+  ],
+  "verification_entry_point": "verify_cpp_predictor(reference_path, program)",
+  "tolerance": {
+    "relative": 1e-09,
+    "absolute": 1e-09,
+    "pwm": "exact"
+  },
+  "cases_passed": 8,
+  "cases": [
+    {
+      "case": 1,
+      "inputs": {
+        "local_hour": 3,
+        "local_weekday": 1,
+        "previous_30m_count": 0
+      },
+      "python": {
+        "predicted_count": 0.04203554116467375,
+        "activity_probability": 0.04116429817068476,
+        "rest_pwm": 10
+      },
+      "cpp": {
+        "predicted_count": 0.04203554116467375,
+        "activity_probability": 0.04116429817068476,
+        "rest_pwm": 10
+      },
+      "absolute_error": {
+        "predicted_count": 0.0,
+        "activity_probability": 0.0
+      },
+      "pwm_identical": true
+    },
+    {
+      "case": 2,
+      "inputs": {
+        "local_hour": 3,
+        "local_weekday": 1,
+        "previous_30m_count": 3
+      },
+      "python": {
+        "predicted_count": 0.06408565154245009,
+        "activity_probability": 0.06207533860371453,
+        "rest_pwm": 20
+      },
+      "cpp": {
+        "predicted_count": 0.06408565154245009,
+        "activity_probability": 0.06207533860371454,
+        "rest_pwm": 20
+      },
+      "absolute_error": {
+        "predicted_count": 0.0,
+        "activity_probability": 6.938893903907228e-18
+      },
+      "pwm_identical": true
+    },
+    {
+      "case": 3,
+      "inputs": {
+        "local_hour": 18,
+        "local_weekday": 1,
+        "previous_30m_count": 0
+      },
+      "python": {
+        "predicted_count": 0.2769857667843856,
+        "activity_probability": 0.24193471325960142,
+        "rest_pwm": 20
+      },
+      "cpp": {
+        "predicted_count": 0.2769857667843856,
+        "activity_probability": 0.24193471325960142,
+        "rest_pwm": 20
+      },
+      "absolute_error": {
+        "predicted_count": 0.0,
+        "activity_probability": 0.0
+      },
+      "pwm_identical": true
+    },
+    {
+      "case": 4,
+      "inputs": {
+        "local_hour": 19,
+        "local_weekday": 1,
+        "previous_30m_count": 1
+      },
+      "python": {
+        "predicted_count": 0.36704274446058655,
+        "activity_probability": 0.3072199680972715,
+        "rest_pwm": 40
+      },
+      "cpp": {
+        "predicted_count": 0.36704274446058655,
+        "activity_probability": 0.3072199680972715,
+        "rest_pwm": 40
+      },
+      "absolute_error": {
+        "predicted_count": 0.0,
+        "activity_probability": 0.0
+      },
+      "pwm_identical": true
+    },
+    {
+      "case": 5,
+      "inputs": {
+        "local_hour": 19,
+        "local_weekday": 1,
+        "previous_30m_count": 6
+      },
+      "python": {
+        "predicted_count": 0.5373037777766235,
+        "activity_probability": 0.4156784087548416,
+        "rest_pwm": 40
+      },
+      "cpp": {
+        "predicted_count": 0.5373037777766235,
+        "activity_probability": 0.4156784087548415,
+        "rest_pwm": 40
+      },
+      "absolute_error": {
+        "predicted_count": 0.0,
+        "activity_probability": 5.551115123125783e-17
+      },
+      "pwm_identical": true
+    },
+    {
+      "case": 6,
+      "inputs": {
+        "local_hour": 19,
+        "local_weekday": 5,
+        "previous_30m_count": 0
+      },
+      "python": {
+        "predicted_count": 0.2592330205131378,
+        "activity_probability": 0.22835680660036609,
+        "rest_pwm": 20
+      },
+      "cpp": {
+        "predicted_count": 0.2592330205131378,
+        "activity_probability": 0.22835680660036606,
+        "rest_pwm": 20
+      },
+      "absolute_error": {
+        "predicted_count": 0.0,
+        "activity_probability": 2.7755575615628914e-17
+      },
+      "pwm_identical": true
+    },
+    {
+      "case": 7,
+      "inputs": {
+        "local_hour": 19,
+        "local_weekday": 5,
+        "previous_30m_count": 6
+      },
+      "python": {
+        "predicted_count": 0.4685604750065458,
+        "activity_probability": 0.37409737744538063,
+        "rest_pwm": 40
+      },
+      "cpp": {
+        "predicted_count": 0.4685604750065458,
+        "activity_probability": 0.3740973774453806,
+        "rest_pwm": 40
+      },
+      "absolute_error": {
+        "predicted_count": 0.0,
+        "activity_probability": 5.551115123125783e-17
+      },
+      "pwm_identical": true
+    },
+    {
+      "case": 8,
+      "inputs": {
+        "local_hour": 23,
+        "local_weekday": 6,
+        "previous_30m_count": 2
+      },
+      "python": {
+        "predicted_count": 0.10755132479211005,
+        "activity_probability": 0.1019695699571594,
+        "rest_pwm": 20
+      },
+      "cpp": {
+        "predicted_count": 0.10755132479211,
+        "activity_probability": 0.10196956995715936,
+        "rest_pwm": 20
+      },
+      "absolute_error": {
+        "predicted_count": 4.163336342344337e-17,
+        "activity_probability": 4.163336342344337e-17
+      },
+      "pwm_identical": true
+    }
+  ],
+  "max_absolute_count_error": 4.163336342344337e-17,
+  "max_absolute_probability_error": 5.551115123125783e-17,
+  "pwm_levels_verified": [
+    10,
+    20,
+    40
+  ],
+  "elapsed_verification_seconds": 0.062143063000007714,
+  "source_copies_identical": true,
+  "active_files_unchanged": true,
+  "firmware_changed": false,
+  "hardware_execution_performed": false,
+  "model_training_performed": false,
+  "final_evaluation_repeated": false,
+  "scope": "Concordância numérica e de decisões nos oito casos congelados, executados em C++ nativo. Não constitui execução ou validação no ESP32.",
+  "next_step": "7.3: integrar os arquivos validados ao firmware e compilar para esp32dev."
+}

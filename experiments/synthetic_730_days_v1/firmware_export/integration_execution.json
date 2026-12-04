@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "stage": "7.3",
+  "status": "complete",
+  "started_at_utc": "2026-12-04T04:13:23.396843+00:00",
+  "experiment_id": "synthetic_730_days_v1",
+  "deployment_seed": 42,
+  "training_days": 640,
+  "history_minutes": [
+    30
+  ],
+  "stored_weights": 27,
+  "sources_sha256": {
+    "experiments/synthetic_730_days_v1/firmware_export/export_execution.json": "765bc6b932c8fa19f57e5105f44c3029f17c122bfbea54abaca53b33f5ae6ba9",
+    "experiments/synthetic_730_days_v1/firmware_export/cpp_equivalence.json": "b8fbd722ff88f154ba66a2b8e3530eedc25e1c491fe47877fe106a8d8eab3275",
+    "experiments/synthetic_730_days_v1/selection_manifest.json": "1521e86a3e00c5acf294dd9100c0b82f13f9e15b3f3d2c4f3fc3f34f28073a5a"
+  },
+  "transfers": [
+    {
+      "project": "SmartLighting.ML",
+      "target": "config/firmware_model.json",
+      "source": "experiments/synthetic_730_days_v1/firmware_export/model.json",
+      "before_sha256": "d2530619ae5cc341e70ba0bb03e089c0b8dad5bff03040d9fa05f9a30e9a679d",
+      "after_sha256": "83382739abdce5b5a4c58aad6c57338f769ed410bf9e0d821f4e4cfd0529cf4c"
+    },
+    {
+      "project": "SmartLighting.ML",
+      "target": "config/firmware_reference.json",
+      "source": "experiments/synthetic_730_days_v1/firmware_export/reference.json",
+      "before_sha256": "c332c889345a402e4dac4cee3d153009b9905c0faa777aa25089fc1216daf8e8",
+      "after_sha256": "cd23dc6a38180f066c03f6c3307ba7e624ef0d2de939f6dd99cc87aee85a8980"
+    },
+    {
+      "project": "SmartLighting.Firmware",
+      "target": "src/Control/ActivityModelWeights.h",
+      "source": "experiments/synthetic_730_days_v1/firmware_export/ActivityModelWeights.h",
+      "before_sha256": "8a0984d496a737a8c9b8ac008ba28e95e32145fa1d34e15be85569c4d8b283dc",
+      "after_sha256": "46f78a6aa2b2ae01cbb5a0b7d0315eb364f49a4b213ace81a3b26d34d1c67291"
+    }
+  ],
+  "checks": {
+    "all_copies_byte_identical": true,
+    "previous_native_cpp_equivalence_passed": true,
+    "selection_and_final_reports_valid": true,
+    "model_algorithm_or_policy_changed": false
+  },
+  "firmware_build": {
+    "status": "passed",
+    "environment": "esp32dev",
+    "exit_code": 0,
+    "command": [
+      "platformio",
+      "run",
+      "--environment",
+      "esp32dev"
+    ],
+    "reported_elapsed_seconds": 23.28,
+    "platform": "Espressif 32 (55.3.311)",
+    "framework": "arduino",
+    "framework_arduino_version": "3.3.11",
+    "ram": {
+      "used_bytes": 56820,
+      "available_bytes": 327680,
+      "reported_percent": 17.3
+    },
+    "flash_application": {
+      "used_bytes": 1013603,
+      "available_bytes": 1310720,
+      "reported_percent": 77.3
+    },
+    "artifacts_sha256": {
+      ".pio/build/esp32dev/firmware.elf": "7c4136a253996ad14b9b1380b640797ce6a6f899ca8de5995b6af12728351917",
+      ".pio/build/esp32dev/firmware.bin": "7b81247eed66c08e5f80e4612f49b96eb7c1fbcd0b1a57b5be587bf3c0ca0287",
+      ".pio/build/esp32dev/firmware.factory.bin": "630e09a34520a35298a9728b277f8f2ba011fab68a6f85793fb98765cdec12fa"
+    },
+    "console_note": "PlatformIO informou limitação de codepage para métricas adicionais; os totais de RAM/Flash e a compilação foram apresentados normalmente.",
+    "full_weights_array_present_in_elf": true
+  },
+  "device_upload_performed": false,
+  "hardware_execution_performed": false,
+  "model_training_performed": false,
+  "final_evaluation_repeated": false,
+  "finished_at_utc": "2026-12-04T04:15:36.394284+00:00",
+  "verification": {
+    "ml_unit_tests_passed": 129,
+    "active_files_byte_identical_to_validated_exports": true,
+    "firmware_build_succeeded": true,
+    "full_weights_array_present_in_elf": true,
+    "legacy_tests_use_preserved_28_day_baseline": true,
+    "current_reference_cases_verified": true
+  }
+}

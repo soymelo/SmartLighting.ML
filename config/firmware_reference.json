@@ -16,65 +16,87 @@
       "local_hour": 3,
       "local_weekday": 1,
       "previous_30m_count": 0,
-      "predicted_count": 0.043309311888317964,
-      "activity_probability": 0.0423848574950639,
+      "predicted_count": 0.04203554116467375,
+      "activity_probability": 0.04116429817068476,
       "rest_pwm": 10
     },
     {
       "local_hour": 3,
       "local_weekday": 1,
       "previous_30m_count": 3,
-      "predicted_count": 0.06690369874488772,
-      "activity_probability": 0.0647147338549523,
+      "predicted_count": 0.06408565154245009,
+      "activity_probability": 0.06207533860371453,
       "rest_pwm": 20
     },
     {
       "local_hour": 18,
       "local_weekday": 1,
       "previous_30m_count": 0,
-      "predicted_count": 0.3213202315404504,
-      "activity_probability": 0.27480901522353335,
+      "predicted_count": 0.2769857667843856,
+      "activity_probability": 0.24193471325960142,
       "rest_pwm": 20
     },
     {
       "local_hour": 19,
       "local_weekday": 1,
       "previous_30m_count": 1,
-      "predicted_count": 0.3702269933822963,
-      "activity_probability": 0.30942244369058425,
+      "predicted_count": 0.36704274446058655,
+      "activity_probability": 0.3072199680972715,
       "rest_pwm": 40
     },
     {
       "local_hour": 19,
       "local_weekday": 1,
       "previous_30m_count": 6,
-      "predicted_count": 0.5484595438670455,
-      "activity_probability": 0.4221607388416422,
+      "predicted_count": 0.5373037777766235,
+      "activity_probability": 0.4156784087548416,
       "rest_pwm": 40
     },
     {
       "local_hour": 19,
       "local_weekday": 5,
       "previous_30m_count": 0,
-      "predicted_count": 0.26298774870561953,
-      "activity_probability": 0.23124868454786104,
+      "predicted_count": 0.2592330205131378,
+      "activity_probability": 0.22835680660036609,
       "rest_pwm": 20
     },
     {
       "local_hour": 19,
       "local_weekday": 5,
       "previous_30m_count": 6,
-      "predicted_count": 0.4842241635927701,
-      "activity_probability": 0.3838249375858211,
+      "predicted_count": 0.4685604750065458,
+      "activity_probability": 0.37409737744538063,
       "rest_pwm": 40
     },
     {
       "local_hour": 23,
       "local_weekday": 6,
       "previous_30m_count": 2,
-      "predicted_count": 0.09452218294309142,
-      "activity_probability": 0.09019244780697651,
+      "predicted_count": 0.10755132479211005,
+      "activity_probability": 0.1019695699571594,
       "rest_pwm": 20
     }
-  ]
+  ],
+  "provenance": {
+    "experiment_id": "synthetic_730_days_v1",
+    "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+    "phase": "final_refit",
+    "seed": 42,
+    "training_days": 640,
+    "model_file_sha256": "83382739abdce5b5a4c58aad6c57338f769ed410bf9e0d821f4e4cfd0529cf4c",
+    "training_report_sha256": "2bcb3db92fa2da51317b72d7af4e859bded812bb984209fbc77529d9eb039e4d",
+    "selection_report_sha256": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+    "policy_file_sha256": "90eb58a95b9adaf1745fb47ff3ed517b3f343406ab7dc1b648bcf7149bb7cffe",
+    "topology_file_sha256": "e626b6ef2ffee9d4f5d5b44b5d273ce323745aecd716fe9ac22dab09ff476ec7",
+    "final_evaluation_reports": [
+      {
+        "scenario_id": "development",
+        "sha256": "0f5fedb729bd7b4886ab5d22159c2034b6f80099d91506d4072852c9c246c4d2"
+      },
+      {
+        "scenario_id": "persistent_activity",
+        "sha256": "e310755e9517fd204581dc7eab2491a7c02b54b4796d0f6f7387ced07b1a5609"
+      }
+    ]
+  }
 }

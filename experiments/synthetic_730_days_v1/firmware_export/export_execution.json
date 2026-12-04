@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "stage": "7.1",
+  "status": "complete",
+  "created_at_utc": "2026-12-04T03:57:35.043386+00:00",
+  "experiment_id": "synthetic_730_days_v1",
+  "training_scenario": "persistent_activity",
+  "deployment_seed": 42,
+  "training_days": 640,
+  "history_minutes": [
+    30
+  ],
+  "stored_weights": 27,
+  "reference_cases": 8,
+  "reference_pwm_levels_covered": [
+    10,
+    20,
+    40
+  ],
+  "sources_sha256": {
+    "config/experiment_730_days.json": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+    "models/synthetic_730_days_v1/final_refit/seed_42/model.json": "83382739abdce5b5a4c58aad6c57338f769ed410bf9e0d821f4e4cfd0529cf4c",
+    "models/synthetic_730_days_v1/final_refit/seed_42/report.json": "2bcb3db92fa2da51317b72d7af4e859bded812bb984209fbc77529d9eb039e4d",
+    "experiments/synthetic_730_days_v1/selection_manifest.json": "1521e86a3e00c5acf294dd9100c0b82f13f9e15b3f3d2c4f3fc3f34f28073a5a",
+    "experiments/synthetic_730_days_v1/learning_curve/model_comparison.json": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+    "config/dimming_policy.json": "90eb58a95b9adaf1745fb47ff3ed517b3f343406ab7dc1b648bcf7149bb7cffe",
+    "experiments/synthetic_730_days_v1/final_test/development/seed_42/final_report.json": "0f5fedb729bd7b4886ab5d22159c2034b6f80099d91506d4072852c9c246c4d2",
+    "experiments/synthetic_730_days_v1/final_test/persistent_activity/seed_42/final_report.json": "e310755e9517fd204581dc7eab2491a7c02b54b4796d0f6f7387ced07b1a5609",
+    "experiments/synthetic_730_days_v1/final_interpretation.json": "00b5699fa4ab6fd722437ad55fee17bbc48e4f08268ea2ca0a5daf536e8ac7f8"
+  },
+  "implementation_normalized_lf_sha256": {
+    "src/smartlighting_ml/export_firmware.py": "d4b3bac6c9cfb0a29d024121b020a0fce04697d99c5749f89b87e04c8cc8cb3b",
+    "src/smartlighting_ml/export_cpp_weights.py": "62e25646fee759c30d40d328c5b7d342e57dde3ba1ea2b778fa72f5c9d8a898b"
+  },
+  "artifacts_sha256": {
+    "model.json": "83382739abdce5b5a4c58aad6c57338f769ed410bf9e0d821f4e4cfd0529cf4c",
+    "reference.json": "cd23dc6a38180f066c03f6c3307ba7e624ef0d2de939f6dd99cc87aee85a8980",
+    "ActivityModelWeights.h": "46f78a6aa2b2ae01cbb5a0b7d0315eb364f49a4b213ace81a3b26d34d1c67291"
+  },
+  "checks": {
+    "exported_model_bytes_identical_to_evaluated_model": true,
+    "reference_predictions_match_python_model": true,
+    "header_weights_match_json_exactly": true,
+    "header_generation_deterministic": true,
+    "selection_manifest_verified": true,
+    "source_files_unchanged": true,
+    "active_ml_and_firmware_files_unchanged": true
+  },
+  "active_files_preserved": [
+    {
+      "project": "SmartLighting.ML",
+      "path": "config/firmware_model.json",
+      "sha256": "d2530619ae5cc341e70ba0bb03e089c0b8dad5bff03040d9fa05f9a30e9a679d"
+    },
+    {
+      "project": "SmartLighting.ML",
+      "path": "config/firmware_reference.json",
+      "sha256": "c332c889345a402e4dac4cee3d153009b9905c0faa777aa25089fc1216daf8e8"
+    },
+    {
+      "project": "SmartLighting.Firmware",
+      "path": "src/Control/ActivityModelWeights.h",
+      "sha256": "8a0984d496a737a8c9b8ac008ba28e95e32145fa1d34e15be85569c4d8b283dc"
+    }
+  ],
+  "git_head": "a13f575fb98579e685fa253ae0eb539867b0fca9",
+  "python_version": "3.13.14",
+  "elapsed_seconds": 0.11189179999928456,
+  "execution_entry_points": [
+    "smartlighting_ml.export_firmware.export_firmware",
+    "smartlighting_ml.export_cpp_weights.export_cpp_weights"
+  ],
+  "reproduce_commands": [
+    [
+      "python",
+      "-m",
+      "smartlighting_ml.export_firmware",
+      "--experiment",
+      "config/experiment_730_days.json",
+      "--model",
+      "models/synthetic_730_days_v1/final_refit/seed_42/model.json",
+      "--report",
+      "models/synthetic_730_days_v1/final_refit/seed_42/report.json",
+      "--policy",
+      "config/dimming_policy.json",
+      "--selection-report",
+      "experiments/synthetic_730_days_v1/learning_curve/model_comparison.json",
+      "--final-report",
+      "experiments/synthetic_730_days_v1/final_test/development/seed_42/final_report.json",
+      "--final-report",
+      "experiments/synthetic_730_days_v1/final_test/persistent_activity/seed_42/final_report.json",
+      "--model-output",
+      "experiments/synthetic_730_days_v1/firmware_export/model.json",
+      "--reference-output",
+      "experiments/synthetic_730_days_v1/firmware_export/reference.json"
+    ],
+    [
+      "python",
+      "-m",
+      "smartlighting_ml.export_cpp_weights",
+      "--experiment",
+      "config/experiment_730_days.json",
+      "--model",
+      "experiments/synthetic_730_days_v1/firmware_export/model.json",
+      "--report",
+      "models/synthetic_730_days_v1/final_refit/seed_42/report.json",
+      "--policy",
+      "config/dimming_policy.json",
+      "--selection-report",
+      "experiments/synthetic_730_days_v1/learning_curve/model_comparison.json",
+      "--final-report",
+      "experiments/synthetic_730_days_v1/final_test/development/seed_42/final_report.json",
+      "--final-report",
+      "experiments/synthetic_730_days_v1/final_test/persistent_activity/seed_42/final_report.json",
+      "--output",
+      "experiments/synthetic_730_days_v1/firmware_export/ActivityModelWeights.h"
+    ]
+  ],
+  "model_training_performed": false,
+  "evaluation_repeated": false,
+  "firmware_changed": false,
+  "native_cpp_equivalence_verified": false,
+  "next_step": "7.2: compilar o preditor nativo com este header e conferir os casos de referência.",
+  "verification": {
+    "export_module_tests_passed": 8,
+    "artifact_hashes_verified": 3,
+    "reference_cases_verified_in_python": 8,
+    "native_cpp_execution_performed": false
+  }
+}

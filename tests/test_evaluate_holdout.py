@@ -13,6 +13,7 @@ from smartlighting_ml.prepare import write_dataset as prepare_dataset
 
 
 ROOT = Path(__file__).resolve().parents[1]
+BASELINE = ROOT / "experiments/baseline_42_days/config"
 
 
 class HoldoutEvaluationTests(unittest.TestCase):
@@ -33,8 +34,8 @@ class HoldoutEvaluationTests(unittest.TestCase):
                                 "zone_ids": ["Z01"]}],
             }), encoding="utf-8")
             report = evaluate_holdout(
-                scenario_path, generated, processed, ROOT / "config/firmware_model.json",
-                ROOT / "config/dimming_policy.json", topology, output,
+                scenario_path, generated, processed, BASELINE / "firmware_model.json",
+                BASELINE / "dimming_policy.json", topology, output,
             )
             self.assertEqual(report["seed"], 7)
             self.assertEqual(report["event_count"], 0)
@@ -50,6 +51,6 @@ class HoldoutEvaluationTests(unittest.TestCase):
             scenario_path.write_text(json.dumps(scenario), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "não conferem"):
                 evaluate_holdout(
-                    scenario_path, generated, processed, ROOT / "config/firmware_model.json",
-                    ROOT / "config/dimming_policy.json", topology, output,
+                    scenario_path, generated, processed, BASELINE / "firmware_model.json",
+                    BASELINE / "dimming_policy.json", topology, output,
                 )

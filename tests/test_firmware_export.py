@@ -13,9 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class FirmwareExportTests(unittest.TestCase):
-    def test_cpp_header_preserves_every_selected_weight(self) -> None:
-        path = ROOT / "config/firmware_model.json"
-        policy_path = ROOT / "config/dimming_policy.json"
+    def test_legacy_cpp_header_preserves_every_selected_weight(self) -> None:
+        path = ROOT / "experiments/baseline_42_days/config/firmware_model.json"
+        policy_path = ROOT / "experiments/baseline_42_days/config/dimming_policy.json"
         model = load_model(path)
         header = render_header(path, policy_path)
         self.assertEqual(header, render_header(path, policy_path))
