@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "stage": "6.3",
+  "experiment_id": "synthetic_730_days_v1",
+  "created_at_utc": "2026-12-04T03:18:28.433003+00:00",
+  "source_evaluations": 6,
+  "table_rows": 12,
+  "deployment_seed": 42,
+  "sources_sha256": {
+    "experiments/synthetic_730_days_v1/final_test_execution.json": "6f0f67f8b05244c1a5ce33762b0b61128e5be49bad468e26d02e2563b6a00489",
+    "experiments/synthetic_730_days_v1/final_refit_execution.json": "639a5b9dc82f3797fc8598ba9b6d8f9b68df1300d424f35225a397dcd7cede5d",
+    "experiments/synthetic_730_days_v1/learning_curve/model_comparison.json": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be"
+  },
+  "summary_code_sha256": "42d7f54bd4986cd77086d65164483163136a480b57291505f9dae137a65482cd",
+  "statistics_code_sha256": "ad80dded062028d8686c3cbb8731ef1e690ed22f8f2c26a89819d0701c549218",
+  "table_sha256": "cbe2bc68a550dd1b200b4a047adc33799ffc085147f842e632fd21b54ff7fa31",
+  "evaluations": [
+    {
+      "evaluated_on": "development",
+      "seed": 42,
+      "model_path": "models/synthetic_730_days_v1/final_refit/seed_42/model.json",
+      "training_report_path": "models/synthetic_730_days_v1/final_refit/seed_42/report.json",
+      "model_file_sha256": "83382739abdce5b5a4c58aad6c57338f769ed410bf9e0d821f4e4cfd0529cf4c",
+      "preserved_final_report": "experiments/synthetic_730_days_v1/final_test/development/seed_42/final_report.json",
+      "final_report_sha256": "0f5fedb729bd7b4886ab5d22159c2034b6f80099d91506d4072852c9c246c4d2"
+    },
+    {
+      "evaluated_on": "persistent_activity",
+      "seed": 42,
+      "model_path": "models/synthetic_730_days_v1/final_refit/seed_42/model.json",
+      "training_report_path": "models/synthetic_730_days_v1/final_refit/seed_42/report.json",
+      "model_file_sha256": "83382739abdce5b5a4c58aad6c57338f769ed410bf9e0d821f4e4cfd0529cf4c",
+      "preserved_final_report": "experiments/synthetic_730_days_v1/final_test/persistent_activity/seed_42/final_report.json",
+      "final_report_sha256": "e310755e9517fd204581dc7eab2491a7c02b54b4796d0f6f7387ced07b1a5609"
+    },
+    {
+      "evaluated_on": "development",
+      "seed": 43,
+      "model_path": "models/synthetic_730_days_v1/final_refit/seed_43/model.json",
+      "training_report_path": "models/synthetic_730_days_v1/final_refit/seed_43/report.json",
+      "model_file_sha256": "66d6a81ca51d3cc0968c80890da441375dc99894d50d834bef325276ee3b6233",
+      "preserved_final_report": "experiments/synthetic_730_days_v1/final_test/development/seed_43/final_report.json",
+      "final_report_sha256": "160b054cb9b20784de6b2d085abb5e25f3f816fa4a2a35b84271013d3fdb4b93"
+    },
+    {
+      "evaluated_on": "persistent_activity",
+      "seed": 43,
+      "model_path": "models/synthetic_730_days_v1/final_refit/seed_43/model.json",
+      "training_report_path": "models/synthetic_730_days_v1/final_refit/seed_43/report.json",
+      "model_file_sha256": "66d6a81ca51d3cc0968c80890da441375dc99894d50d834bef325276ee3b6233",
+      "preserved_final_report": "experiments/synthetic_730_days_v1/final_test/persistent_activity/seed_43/final_report.json",
+      "final_report_sha256": "7a2f8b9c921b14431bab8885eaeb5a13cf584daed24f60549f1c36b39e19c2de"
+    },
+    {
+      "evaluated_on": "development",
+      "seed": 44,
+      "model_path": "models/synthetic_730_days_v1/final_refit/seed_44/model.json",
+      "training_report_path": "models/synthetic_730_days_v1/final_refit/seed_44/report.json",
+      "model_file_sha256": "e7a43ac421224291f375b7234420c36190efac88c0fec478b588fab78de45f25",
+      "preserved_final_report": "experiments/synthetic_730_days_v1/final_test/development/seed_44/final_report.json",
+      "final_report_sha256": "8d2adeb2206600b8a98a4219faa74882662baa30ba45291e94040e7a5b4718f5"
+    },
+    {
+      "evaluated_on": "persistent_activity",
+      "seed": 44,
+      "model_path": "models/synthetic_730_days_v1/final_refit/seed_44/model.json",
+      "training_report_path": "models/synthetic_730_days_v1/final_refit/seed_44/report.json",
+      "model_file_sha256": "e7a43ac421224291f375b7234420c36190efac88c0fec478b588fab78de45f25",
+      "preserved_final_report": "experiments/synthetic_730_days_v1/final_test/persistent_activity/seed_44/final_report.json",
+      "final_report_sha256": "98af6c8fdd9979e088d47b744b31599772227bec8ec4ea445d1b6f7eb95d88c1"
+    }
+  ],
+  "aggregation": "Por cenário: média e desvio padrão amostral entre sementes. Em all: média dos cenários dentro de cada semente, seguida de média e desvio entre sementes.",
+  "notes": [
+    "O desvio é descritivo; não é intervalo de confiança nem demonstra significância estatística.",
+    "RMSE médio é a média dos RMSE das avaliações; não é o RMSE de todas as previsões reunidas.",
+    "As colunas deployment_seed identificam a semente previamente escolhida, sem nova seleção por resultado."
+  ],
+  "model_training_performed": false,
+  "evaluation_repeated": false,
+  "selection_changed": false,
+  "energy_measured": false
+}

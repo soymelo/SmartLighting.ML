@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "stage": "6.1",
+  "status": "complete",
+  "started_at_utc": "2026-12-04T03:03:03.391883+00:00",
+  "experiment_id": "synthetic_730_days_v1",
+  "training_scenario": "persistent_activity",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "training_days": 640,
+  "final_test_days_reserved": 90,
+  "deployment_seed": 42,
+  "sources_sha256": {
+    "config/experiment_730_days.json": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+    "experiments/synthetic_730_days_v1/learning_curve/model_comparison.json": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+    "experiments/synthetic_730_days_v1/selection_manifest.json": "1521e86a3e00c5acf294dd9100c0b82f13f9e15b3f3d2c4f3fc3f34f28073a5a"
+  },
+  "git_head": "3c6bf4dfb8d1d4a57cd756d3751395dd18a5cc2c",
+  "working_tree_dirty_before_run": false,
+  "python_version": "3.13.14",
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4"
+  },
+  "thread_limits": {
+    "OMP_NUM_THREADS": "2",
+    "OPENBLAS_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "execution_entry_point": "smartlighting_ml.train.train_model(stage=\"final-refit\")",
+  "runs": [
+    {
+      "seed": 42,
+      "status": "complete",
+      "elapsed_seconds": 4.146406700005173,
+      "input_dir": "data/processed/synthetic_730_days_v1/persistent_activity/seed_42",
+      "output_dir": "models/synthetic_730_days_v1/final_refit/seed_42",
+      "training_report_sha256": "2bcb3db92fa2da51317b72d7af4e859bded812bb984209fbc77529d9eb039e4d",
+      "model_file_sha256": "83382739abdce5b5a4c58aad6c57338f769ed410bf9e0d821f4e4cfd0529cf4c",
+      "input_metadata_sha256": "fce7ce202b2264a116b68ed25806b88ef389690a951b08d3334b85cd7b298c05",
+      "input_examples_sha256": "8e8ac846bcd73cff1b3fafe5ed20ec8338f90ceb7b21062c4e56ab970dbe57b5",
+      "selection_report_sha256": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+      "selection_manifest_sha256": "1521e86a3e00c5acf294dd9100c0b82f13f9e15b3f3d2c4f3fc3f34f28073a5a",
+      "stored_weights": 27,
+      "history_coefficient": 0.30419586716652086,
+      "training_start_local": "2025-01-01",
+      "training_end_local_exclusive": "2026-10-03",
+      "fit_boundary_checks": {
+        "fitting_examples": 368616,
+        "first_prediction_utc": "2025-01-01T04:00:00+00:00",
+        "last_prediction_utc": "2026-10-03T02:45:00+00:00",
+        "final_test_start_utc": "2026-10-03T03:00:00+00:00",
+        "final_test_rows_passed_to_optimizer": 0
+      },
+      "warnings": [],
+      "reproduce_command": [
+        "python",
+        "-m",
+        "smartlighting_ml.train",
+        "--experiment",
+        "config/experiment_730_days.json",
+        "--stage",
+        "final-refit",
+        "--input-dir",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_42",
+        "--selection-report",
+        "experiments/synthetic_730_days_v1/learning_curve/model_comparison.json",
+        "--output-dir",
+        "models/synthetic_730_days_v1/final_refit/seed_42"
+      ]
+    },
+    {
+      "seed": 43,
+      "status": "complete",
+      "elapsed_seconds": 4.396432300010929,
+      "input_dir": "data/processed/synthetic_730_days_v1/persistent_activity/seed_43",
+      "output_dir": "models/synthetic_730_days_v1/final_refit/seed_43",
+      "training_report_sha256": "ee60bf79474326129d67656c634c9f298969fac7bffa7269fb88d569e047128a",
+      "model_file_sha256": "66d6a81ca51d3cc0968c80890da441375dc99894d50d834bef325276ee3b6233",
+      "input_metadata_sha256": "7895ab4b6f9c8f7a6eba5d59b17ad96704211edc28b05ecd4dc17d8c6ae6af9c",
+      "input_examples_sha256": "bcf6bc3343cb1aa37f45e7dac20a8656c7efa099371a145b70813a0f910999f8",
+      "selection_report_sha256": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+      "selection_manifest_sha256": "1521e86a3e00c5acf294dd9100c0b82f13f9e15b3f3d2c4f3fc3f34f28073a5a",
+      "stored_weights": 27,
+      "history_coefficient": 0.2974353473736215,
+      "training_start_local": "2025-01-01",
+      "training_end_local_exclusive": "2026-10-03",
+      "fit_boundary_checks": {
+        "fitting_examples": 368616,
+        "first_prediction_utc": "2025-01-01T04:00:00+00:00",
+        "last_prediction_utc": "2026-10-03T02:45:00+00:00",
+        "final_test_start_utc": "2026-10-03T03:00:00+00:00",
+        "final_test_rows_passed_to_optimizer": 0
+      },
+      "warnings": [],
+      "reproduce_command": [
+        "python",
+        "-m",
+        "smartlighting_ml.train",
+        "--experiment",
+        "config/experiment_730_days.json",
+        "--stage",
+        "final-refit",
+        "--input-dir",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_43",
+        "--selection-report",
+        "experiments/synthetic_730_days_v1/learning_curve/model_comparison.json",
+        "--output-dir",
+        "models/synthetic_730_days_v1/final_refit/seed_43"
+      ]
+    },
+    {
+      "seed": 44,
+      "status": "complete",
+      "elapsed_seconds": 4.202181799992104,
+      "input_dir": "data/processed/synthetic_730_days_v1/persistent_activity/seed_44",
+      "output_dir": "models/synthetic_730_days_v1/final_refit/seed_44",
+      "training_report_sha256": "03495cc1077527283594e0375b19e8abc288bacc531e17641fc238b55b0f9bf0",
+      "model_file_sha256": "e7a43ac421224291f375b7234420c36190efac88c0fec478b588fab78de45f25",
+      "input_metadata_sha256": "21fb5fee179f5892f3c5af72696259d91ba94a65f2e4baac94f10fe887165aa4",
+      "input_examples_sha256": "c9ea4b67fe13ce0a09540263f28fd59aec209716ad9491d176c9cf4f9a69c388",
+      "selection_report_sha256": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+      "selection_manifest_sha256": "1521e86a3e00c5acf294dd9100c0b82f13f9e15b3f3d2c4f3fc3f34f28073a5a",
+      "stored_weights": 27,
+      "history_coefficient": 0.30285062388369277,
+      "training_start_local": "2025-01-01",
+      "training_end_local_exclusive": "2026-10-03",
+      "fit_boundary_checks": {
+        "fitting_examples": 368616,
+        "first_prediction_utc": "2025-01-01T04:00:00+00:00",
+        "last_prediction_utc": "2026-10-03T02:45:00+00:00",
+        "final_test_start_utc": "2026-10-03T03:00:00+00:00",
+        "final_test_rows_passed_to_optimizer": 0
+      },
+      "warnings": [],
+      "reproduce_command": [
+        "python",
+        "-m",
+        "smartlighting_ml.train",
+        "--experiment",
+        "config/experiment_730_days.json",
+        "--stage",
+        "final-refit",
+        "--input-dir",
+        "data/processed/synthetic_730_days_v1/persistent_activity/seed_44",
+        "--selection-report",
+        "experiments/synthetic_730_days_v1/learning_curve/model_comparison.json",
+        "--output-dir",
+        "models/synthetic_730_days_v1/final_refit/seed_44"
+      ]
+    }
+  ],
+  "final_test_evaluated": false,
+  "policy_changed": false,
+  "firmware_changed": false,
+  "finished_at_utc": "2026-12-04T03:03:16.285661+00:00",
+  "elapsed_seconds": 12.781192099995678
+}

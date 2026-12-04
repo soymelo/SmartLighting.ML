@@ -1,0 +1,248 @@
+{
+  "experiment_id": "synthetic_730_days_v1",
+  "experiment_config_sha256": "454f67e876338be708bae899483752e2bf2cf19e95856baca8a3102c61ee4adc",
+  "scenario_id": "persistent_activity",
+  "scenario_sha256": "ed0ea9432281120a4b27df5506f90e4b3eac8c2f825eaa587f78a501a16fa047",
+  "seed": 42,
+  "start_local": "2025-01-01",
+  "days": 730,
+  "initial_training_days": 550,
+  "validation_days": 90,
+  "final_refit_days": 640,
+  "final_test_days": 90,
+  "input_metadata_sha256": "fce7ce202b2264a116b68ed25806b88ef389690a951b08d3334b85cd7b298c05",
+  "input_examples_sha256": "8e8ac846bcd73cff1b3fafe5ed20ec8338f90ceb7b21062c4e56ab970dbe57b5",
+  "pwm_levels": {
+    "low": 10,
+    "standard": 20,
+    "high": 40
+  },
+  "probability_thresholds": {
+    "standard_at": 0.05,
+    "high_at": 0.3
+  },
+  "zone": {
+    "window_count": 51840,
+    "metrics": {
+      "mae": 0.24935073003300515,
+      "rmse": 0.39943673993723783,
+      "brier": 0.1100078774526363
+    },
+    "always_zero_baseline_metrics": {
+      "mae": 0.1515432098765432,
+      "rmse": 0.4375330675333982,
+      "brier": 0.13393132716049383
+    },
+    "decisions": {
+      "low_below_probability": 0.05,
+      "high_at_probability": 0.3,
+      "window_count": 51840,
+      "active_window_count": 6943,
+      "levels": {
+        "low": {
+          "windows": 8285,
+          "active": 173,
+          "window_share": 0.15981867283950618,
+          "activity_rate_within_level": 0.02088111044055522
+        },
+        "standard": {
+          "windows": 42276,
+          "active": 6377,
+          "window_share": 0.8155092592592592,
+          "activity_rate_within_level": 0.15084208534393037
+        },
+        "high": {
+          "windows": 1279,
+          "active": 393,
+          "window_share": 0.02467206790123457,
+          "activity_rate_within_level": 0.30727130570758404
+        }
+      },
+      "active_windows_in_low_share": 0.024917182774016996,
+      "mean_rest_pwm_per_zone_window": 18.89525462962963,
+      "fixed_standard_pwm_per_zone_window": 20,
+      "mean_pwm_difference_from_fixed_standard": -1.1047453703703702
+    }
+  },
+  "luminaire": {
+    "led_count": 10,
+    "window_count": 86400,
+    "decisions": {
+      "low_below_probability": 0.05,
+      "high_at_probability": 0.3,
+      "fixed_standard_pwm": 20,
+      "overall": {
+        "window_count": 86400,
+        "windows_by_pwm": {
+          "10": 13098,
+          "20": 69426,
+          "40": 3876
+        },
+        "associated_active_windows": 23476,
+        "associated_active_windows_at_low_pwm": 600,
+        "mean_rest_pwm": 19.38125,
+        "mean_pwm_difference_from_fixed_standard": -0.6187499999999986
+      },
+      "by_luminaire": {
+        "L01": {
+          "window_count": 8640,
+          "windows_by_pwm": {
+            "10": 1309,
+            "20": 6968,
+            "40": 363
+          },
+          "associated_active_windows": 2283,
+          "associated_active_windows_at_low_pwm": 58,
+          "mean_rest_pwm": 19.32523148148148
+        },
+        "L02": {
+          "window_count": 8640,
+          "windows_by_pwm": {
+            "10": 1298,
+            "20": 6938,
+            "40": 404
+          },
+          "associated_active_windows": 2336,
+          "associated_active_windows_at_low_pwm": 65,
+          "mean_rest_pwm": 19.43287037037037
+        },
+        "L03": {
+          "window_count": 8640,
+          "windows_by_pwm": {
+            "10": 1321,
+            "20": 6965,
+            "40": 354
+          },
+          "associated_active_windows": 2011,
+          "associated_active_windows_at_low_pwm": 53,
+          "mean_rest_pwm": 19.29050925925926
+        },
+        "L04": {
+          "window_count": 8640,
+          "windows_by_pwm": {
+            "10": 1261,
+            "20": 6897,
+            "40": 482
+          },
+          "associated_active_windows": 2944,
+          "associated_active_windows_at_low_pwm": 76,
+          "mean_rest_pwm": 19.65625
+        },
+        "L05": {
+          "window_count": 8640,
+          "windows_by_pwm": {
+            "10": 1329,
+            "20": 6945,
+            "40": 366
+          },
+          "associated_active_windows": 2140,
+          "associated_active_windows_at_low_pwm": 50,
+          "mean_rest_pwm": 19.30902777777778
+        },
+        "L06": {
+          "window_count": 8640,
+          "windows_by_pwm": {
+            "10": 1301,
+            "20": 6891,
+            "40": 448
+          },
+          "associated_active_windows": 2722,
+          "associated_active_windows_at_low_pwm": 69,
+          "mean_rest_pwm": 19.53125
+        },
+        "L07": {
+          "window_count": 8640,
+          "windows_by_pwm": {
+            "10": 1342,
+            "20": 6933,
+            "40": 365
+          },
+          "associated_active_windows": 2039,
+          "associated_active_windows_at_low_pwm": 49,
+          "mean_rest_pwm": 19.291666666666668
+        },
+        "L08": {
+          "window_count": 8640,
+          "windows_by_pwm": {
+            "10": 1346,
+            "20": 6996,
+            "40": 298
+          },
+          "associated_active_windows": 1852,
+          "associated_active_windows_at_low_pwm": 48,
+          "mean_rest_pwm": 19.131944444444443
+        },
+        "L09": {
+          "window_count": 8640,
+          "windows_by_pwm": {
+            "10": 1282,
+            "20": 6925,
+            "40": 433
+          },
+          "associated_active_windows": 2866,
+          "associated_active_windows_at_low_pwm": 74,
+          "mean_rest_pwm": 19.51851851851852
+        },
+        "L10": {
+          "window_count": 8640,
+          "windows_by_pwm": {
+            "10": 1309,
+            "20": 6968,
+            "40": 363
+          },
+          "associated_active_windows": 2283,
+          "associated_active_windows_at_low_pwm": 58,
+          "mean_rest_pwm": 19.32523148148148
+        }
+      }
+    },
+    "associated_active_windows_at_high_pwm": 2153
+  },
+  "fixed_standard": {
+    "pwm": 20,
+    "luminaire_window_count": 86400,
+    "mean_rest_pwm": 20
+  },
+  "energy_measured": false,
+  "source": "synthetic",
+  "phase": "final_test",
+  "model_phase": "final_refit",
+  "model_type": "poisson_regression_general_v1",
+  "model_scope": "general_without_zone_identity",
+  "model_training_scenario": "persistent_activity",
+  "model_training_days": 640,
+  "model_file_sha256": "83382739abdce5b5a4c58aad6c57338f769ed410bf9e0d821f4e4cfd0529cf4c",
+  "training_report_sha256": "2bcb3db92fa2da51317b72d7af4e859bded812bb984209fbc77529d9eb039e4d",
+  "selection_report_sha256": "3c39802ed27d30b831a5466d85fd60e5f90c72ee5d8b805388224c79604889be",
+  "policy_file_sha256": "90eb58a95b9adaf1745fb47ff3ed517b3f343406ab7dc1b648bcf7149bb7cffe",
+  "topology_file_sha256": "e626b6ef2ffee9d4f5d5b44b5d273ce323745aecd716fe9ac22dab09ff476ec7",
+  "test_start_local": "2026-10-03",
+  "test_end_local_exclusive": "2027-01-01",
+  "baseline_metrics": {
+    "zero": {
+      "brier": 0.13393132716049383,
+      "mae": 0.1515432098765432,
+      "rmse": 0.4375330675333982
+    },
+    "ultima_janela": {
+      "brier": 0.21450617283950618,
+      "mae": 0.24810956790123456,
+      "rmse": 0.5553819173092279
+    },
+    "zona_hora": {
+      "brier": 0.10960602240857639,
+      "mae": 0.2467488272344697,
+      "rmse": 0.39870976688250015
+    }
+  },
+  "baseline_training_scenario": "persistent_activity",
+  "baseline_training_days": 640,
+  "deployment_reference_seed": 42,
+  "is_deployment_reference": true,
+  "final_test_used": true,
+  "final_test_used_for_selection": false,
+  "holdout_used": false,
+  "model_retrained_during_evaluation": false,
+  "policy_adjusted_during_evaluation": false,
+  "real_world_predictive_validation": false
+}

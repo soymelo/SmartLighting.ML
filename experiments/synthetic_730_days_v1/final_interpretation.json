@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "stage": "6.4",
+  "status": "evaluation_closed",
+  "created_at_utc": "2026-12-04T03:27:29.374488+00:00",
+  "experiment_id": "synthetic_730_days_v1",
+  "sources_sha256": {
+    "experiments/synthetic_730_days_v1/final_test_summary/final_test_summary.json": "478cc8e8f8d79b2bba22cc23a1c490d26c7abb068b360d37f3ee3ce0a6a014f1",
+    "experiments/synthetic_730_days_v1/final_test_summary/metrics_summary.csv": "cbe2bc68a550dd1b200b4a047adc33799ffc085147f842e632fd21b54ff7fa31",
+    "experiments/synthetic_730_days_v1/selection_manifest.json": "1521e86a3e00c5acf294dd9100c0b82f13f9e15b3f3d2c4f3fc3f34f28073a5a",
+    "experiments/synthetic_730_days_v1/final_refit_execution.json": "639a5b9dc82f3797fc8598ba9b6d8f9b68df1300d424f35225a397dcd7cede5d",
+    "experiments/synthetic_730_days_v1/final_test_execution.json": "6f0f67f8b05244c1a5ce33762b0b61128e5be49bad468e26d02e2563b6a00489"
+  },
+  "paired_seed_brier_comparison": [
+    {
+      "seed": 42,
+      "poisson_mean_brier": 0.10582054063421478,
+      "zona_hora_mean_brier": 0.10515184219669789,
+      "poisson_minus_zona_hora_brier": 0.0006686984375168931
+    },
+    {
+      "seed": 43,
+      "poisson_mean_brier": 0.1052896159490028,
+      "zona_hora_mean_brier": 0.10454657005283663,
+      "poisson_minus_zona_hora_brier": 0.0007430458961661668
+    },
+    {
+      "seed": 44,
+      "poisson_mean_brier": 0.10685714595302276,
+      "zona_hora_mean_brier": 0.10628357581341501,
+      "poisson_minus_zona_hora_brier": 0.0005735701396077514
+    }
+  ],
+  "paired_scenario_seed_brier_comparison": [
+    {
+      "scenario_id": "development",
+      "seed": 42,
+      "poisson_brier": 0.10163320381579329,
+      "zona_hora_brier": 0.10069766198481939,
+      "poisson_minus_zona_hora_brier": 0.0009355418309738989
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 42,
+      "poisson_brier": 0.1100078774526363,
+      "zona_hora_brier": 0.10960602240857639,
+      "poisson_minus_zona_hora_brier": 0.00040185504405990113
+    },
+    {
+      "scenario_id": "development",
+      "seed": 43,
+      "poisson_brier": 0.09996196601144809,
+      "zona_hora_brier": 0.09905018523099061,
+      "poisson_minus_zona_hora_brier": 0.0009117807804574773
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 43,
+      "poisson_brier": 0.11061726588655751,
+      "zona_hora_brier": 0.11004295487468266,
+      "poisson_minus_zona_hora_brier": 0.0005743110118748562
+    },
+    {
+      "scenario_id": "development",
+      "seed": 44,
+      "poisson_brier": 0.10282101200692456,
+      "zona_hora_brier": 0.10207318444414458,
+      "poisson_minus_zona_hora_brier": 0.0007478275627799819
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "seed": 44,
+      "poisson_brier": 0.11089327989912096,
+      "zona_hora_brier": 0.11049396718268543,
+      "poisson_minus_zona_hora_brier": 0.0003993127164355209
+    }
+  ],
+  "poisson_lower_brier_than_zona_hora_seed_means": 0,
+  "poisson_lower_brier_than_zona_hora_scenario_seed_cells": 0,
+  "lowest_mean_error_method_by_metric": {
+    "brier": "zona_hora",
+    "mae": "zero",
+    "rmse": "zona_hora"
+  },
+  "brier_standard_deviation": {
+    "poisson": 0.0007972433674701906,
+    "zero": 0.0012708200007858334,
+    "ultima_janela": 0.001190699700604186,
+    "zona_hora": 0.0008816995292827448
+  },
+  "interpretation": [
+    "Menor desvio padrão descreve menor variação do erro entre estas sementes; não estabelece menor erro médio ou superioridade preditiva.",
+    "O Poisson apresentou Brier e RMSE médios menores que sempre zero e última janela; a média por zona e horário apresentou menores Brier e RMSE que o Poisson.",
+    "Sempre zero apresentou o menor MAE. A avaliação das probabilidades e dos erros de contagem deve considerar as métricas em conjunto.",
+    "As três sementes são repetições com dados sintéticos diferentes, não três inicializações do mesmo treino na mesma base; a variação combina dados de treino e teste diferentes.",
+    "O resultado permite caracterizar o desempenho do sistema implementado; não estabelece que a regressão é a melhor alternativa avaliada."
+  ],
+  "rest_policy_results": [
+    {
+      "scenario_id": "development",
+      "mean_zone_rest_pwm": 18.81622942386831,
+      "mean_luminaire_rest_pwm": 19.231905864197532,
+      "fixed_rest_pwm": 20
+    },
+    {
+      "scenario_id": "persistent_activity",
+      "mean_zone_rest_pwm": 18.892232510288068,
+      "mean_luminaire_rest_pwm": 19.371257716049385,
+      "fixed_rest_pwm": 20
+    }
+  ],
+  "limits": {
+    "statistical_significance_established": false,
+    "real_world_predictive_validation": false,
+    "energy_savings_established": false,
+    "rest_pwm_includes_full_movement_override_operation": false
+  },
+  "deployment": {
+    "training_scenario": "persistent_activity",
+    "seed": 42,
+    "seed_selected_before_final_test": true,
+    "model_path": "models/synthetic_730_days_v1/final_refit/seed_42/model.json",
+    "training_report_path": "models/synthetic_730_days_v1/final_refit/seed_42/report.json",
+    "model_file_sha256": "83382739abdce5b5a4c58aad6c57338f769ed410bf9e0d821f4e4cfd0529cf4c",
+    "training_report_sha256": "2bcb3db92fa2da51317b72d7af4e859bded812bb984209fbc77529d9eb039e4d",
+    "selection_manifest_sha256": "1521e86a3e00c5acf294dd9100c0b82f13f9e15b3f3d2c4f3fc3f34f28073a5a",
+    "final_evaluation_reports": [
+      {
+        "path": "experiments/synthetic_730_days_v1/final_test/development/seed_42/final_report.json",
+        "sha256": "0f5fedb729bd7b4886ab5d22159c2034b6f80099d91506d4072852c9c246c4d2"
+      },
+      {
+        "path": "experiments/synthetic_730_days_v1/final_test/persistent_activity/seed_42/final_report.json",
+        "sha256": "e310755e9517fd204581dc7eab2491a7c02b54b4796d0f6f7387ced07b1a5609"
+      }
+    ],
+    "export_input_validation": "passed",
+    "export_performed": false,
+    "firmware_changed": false
+  },
+  "decision_scope": "Mantém a decisão anterior ao teste: modelo compartilhado sem identidade de zona, formato original de integração e semente 42. Não se usa uma semente favorável do teste para justificar nova escolha.",
+  "evaluation_closed": true,
+  "model_training_performed": false,
+  "evaluation_repeated": false,
+  "selection_changed": false,
+  "next_step": "7.1: exportar os pesos já avaliados da semente 42 e gerar referências de inferência; depois conferir equivalência Python/C++ antes da integração."
+}
